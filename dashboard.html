@@ -1,0 +1,1355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bid & Earnings History | CraveConnect</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --primary: #FF6B35;
+            --primary-light: #FF8E53;
+            --secondary: #4ECDC4;
+            --accent: #FFD166;
+            --warning: #FF9F1C;
+            --success: #06D6A0;
+            --danger: #EF476F;
+            --dark: #292F36;
+            --light: #F7FFF7;
+            --gray: #F0F0F0;
+            --gray-dark: #6C757D;
+            --shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            --shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.12);
+            --radius: 16px;
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: #f8f9fa;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        section {
+            padding: 40px 0;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 10px 24px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            font-size: 14px;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+            box-shadow: var(--shadow);
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--primary-light);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+        
+        .btn-secondary:hover {
+            background-color: rgba(255, 107, 53, 0.1);
+            transform: translateY(-2px);
+        }
+        
+        /* Header & Navigation */
+        header {
+            padding: 20px 0;
+            background-color: white;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo span {
+            color: var(--dark);
+        }
+        
+        .logo-icon {
+            margin-right: 8px;
+            font-size: 24px;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            align-items: center;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: var(--transition);
+            font-size: 15px;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+        
+        .nav-links a.active {
+            color: var(--primary);
+            font-weight: 600;
+        }
+        
+        .cook-profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background-color: rgba(255, 107, 53, 0.1);
+            padding: 8px 16px;
+            border-radius: 50px;
+        }
+        
+        .cook-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background-color: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+        
+        /* Dashboard Layout */
+        .dashboard-container {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 30px;
+            margin-top: 30px;
+        }
+        
+        @media (max-width: 992px) {
+            .dashboard-container {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* Sidebar */
+        .dashboard-sidebar {
+            background-color: white;
+            border-radius: var(--radius);
+            padding: 25px;
+            box-shadow: var(--shadow);
+            height: fit-content;
+        }
+        
+        .sidebar-header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--gray);
+        }
+        
+        .sidebar-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background-color: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            font-weight: 600;
+            margin: 0 auto 15px;
+        }
+        
+        .cook-name {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 5px;
+        }
+        
+        .cook-rating {
+            color: var(--warning);
+            font-size: 14px;
+        }
+        
+        .sidebar-menu {
+            list-style: none;
+        }
+        
+        .sidebar-menu li {
+            margin-bottom: 8px;
+        }
+        
+        .sidebar-menu a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 15px;
+            text-decoration: none;
+            color: var(--dark);
+            border-radius: 12px;
+            transition: var(--transition);
+        }
+        
+        .sidebar-menu a:hover {
+            background-color: rgba(255, 107, 53, 0.1);
+            color: var(--primary);
+        }
+        
+        .sidebar-menu a.active {
+            background-color: rgba(255, 107, 53, 0.15);
+            color: var(--primary);
+            font-weight: 600;
+        }
+        
+        .sidebar-stats {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid var(--gray);
+        }
+        
+        .stat-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            font-size: 14px;
+        }
+        
+        .stat-value {
+            font-weight: 600;
+            color: var(--primary);
+        }
+        
+        /* Main Content */
+        .dashboard-main {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+        
+        /* Dashboard Header */
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .dashboard-title {
+            font-size: 1.8rem;
+            color: var(--dark);
+        }
+        
+        .date-filter {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+        
+        .filter-btn {
+            padding: 8px 20px;
+            background-color: white;
+            border: 1px solid var(--gray);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .filter-btn:hover, .filter-btn.active {
+            background-color: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        /* Stats Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+        }
+        
+        .stat-card {
+            background-color: white;
+            border-radius: var(--radius);
+            padding: 25px;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            transition: var(--transition);
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+        
+        .stat-icon.earnings {
+            background-color: rgba(6, 214, 160, 0.15);
+            color: var(--success);
+        }
+        
+        .stat-icon.bids {
+            background-color: rgba(255, 107, 53, 0.15);
+            color: var(--primary);
+        }
+        
+        .stat-icon.win-rate {
+            background-color: rgba(78, 205, 196, 0.15);
+            color: var(--secondary);
+        }
+        
+        .stat-icon.rating {
+            background-color: rgba(255, 159, 28, 0.15);
+            color: var(--warning);
+        }
+        
+        .stat-content h3 {
+            font-size: 2rem;
+            margin-bottom: 5px;
+            color: var(--dark);
+        }
+        
+        .stat-label {
+            color: var(--gray-dark);
+            font-size: 14px;
+        }
+        
+        .stat-change {
+            font-size: 12px;
+            margin-top: 5px;
+        }
+        
+        .positive {
+            color: var(--success);
+        }
+        
+        .negative {
+            color: var(--danger);
+        }
+        
+        /* Tabs */
+        .history-tabs {
+            display: flex;
+            background-color: white;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        
+        .tab-btn {
+            flex: 1;
+            padding: 18px;
+            text-align: center;
+            background: none;
+            border: none;
+            font-family: 'Poppins', sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--gray-dark);
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+        }
+        
+        .tab-btn:hover {
+            background-color: rgba(255, 107, 53, 0.05);
+        }
+        
+        .tab-btn.active {
+            color: var(--primary);
+        }
+        
+        .tab-btn.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background-color: var(--primary);
+        }
+        
+        .tab-content {
+            display: none;
+            background-color: white;
+            border-radius: 0 0 var(--radius) var(--radius);
+            box-shadow: var(--shadow);
+            padding: 30px;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        /* Charts */
+        .charts-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        @media (max-width: 768px) {
+            .charts-container {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .chart-card {
+            background-color: white;
+            border-radius: var(--radius);
+            padding: 25px;
+            box-shadow: var(--shadow);
+        }
+        
+        .chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .chart-title {
+            font-size: 1.2rem;
+            color: var(--dark);
+        }
+        
+        /* History Tables */
+        .history-table-container {
+            overflow-x: auto;
+        }
+        
+        .history-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .history-table th {
+            text-align: left;
+            padding: 15px;
+            background-color: #f8f9fa;
+            font-weight: 600;
+            color: var(--dark);
+            border-bottom: 2px solid var(--gray);
+        }
+        
+        .history-table td {
+            padding: 15px;
+            border-bottom: 1px solid var(--gray);
+            vertical-align: middle;
+        }
+        
+        .history-table tr:hover {
+            background-color: rgba(255, 107, 53, 0.03);
+        }
+        
+        .bid-status {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 50px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        .status-won {
+            background-color: rgba(6, 214, 160, 0.15);
+            color: var(--success);
+        }
+        
+        .status-lost {
+            background-color: rgba(239, 71, 111, 0.15);
+            color: var(--danger);
+        }
+        
+        .status-pending {
+            background-color: rgba(255, 159, 28, 0.15);
+            color: var(--warning);
+        }
+        
+        .status-expired {
+            background-color: rgba(108, 117, 125, 0.15);
+            color: var(--gray-dark);
+        }
+        
+        .dish-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .dish-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            background-color: rgba(255, 107, 53, 0.1);
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 30px;
+        }
+        
+        .page-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            background-color: white;
+            border: 1px solid var(--gray);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .page-btn:hover {
+            background-color: rgba(255, 107, 53, 0.1);
+            border-color: var(--primary);
+        }
+        
+        .page-btn.active {
+            background-color: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        /* Earnings Specific */
+        .earning-amount {
+            font-weight: 700;
+            color: var(--success);
+        }
+        
+        .fee-amount {
+            color: var(--gray-dark);
+            font-size: 12px;
+        }
+        
+        .withdrawal-status {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 50px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        .status-paid {
+            background-color: rgba(6, 214, 160, 0.15);
+            color: var(--success);
+        }
+        
+        .status-pending-payment {
+            background-color: rgba(255, 159, 28, 0.15);
+            color: var(--warning);
+        }
+        
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+        }
+        
+        .empty-icon {
+            font-size: 60px;
+            color: var(--gray);
+            margin-bottom: 20px;
+            opacity: 0.5;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .dashboard-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .history-table {
+                min-width: 800px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container nav-container">
+            <a href="#" class="logo">
+                <i class="fas fa-utensils logo-icon"></i>
+                Crave<span>Connect</span>
+            </a>
+            
+            <nav class="nav-links">
+                <a href="dashboard.html"><i class="fas fa-home"></i> Dashboard</a>
+                <a href="bid-dish.html"><i class="fas fa-gavel"></i> Active Cravings</a>
+                <a href="#" class="active"><i class="fas fa-history"></i> History</a>
+                <a href="#"><i class="fas fa-chart-line"></i> Analytics</a>
+                <div class="cook-profile">
+                    <div class="cook-avatar">MC</div>
+                    <div>
+                        <div style="font-weight: 600;">Maria Cook</div>
+                        <div style="font-size: 12px; color: var(--primary);">Professional Cook</div>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+        <div class="dashboard-container">
+            <!-- Sidebar -->
+            <aside class="dashboard-sidebar">
+                <div class="sidebar-header">
+                    <div class="sidebar-avatar">MC</div>
+                    <div class="cook-name">Maria Cook</div>
+                    <div class="cook-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                        4.7 (128 reviews)
+                    </div>
+                </div>
+                
+                <ul class="sidebar-menu">
+                    <li><a href="#" class="active"><i class="fas fa-history"></i> Bid & Earnings History</a></li>
+                    <li><a href="#"><i class="fas fa-gavel"></i> Active Bids</a></li>
+                    <li><a href="#"><i class="fas fa-utensils"></i> My Dishes</a></li>
+                    <li><a href="#"><i class="fas fa-chart-line"></i> Performance Analytics</a></li>
+                    <li><a href="#"><i class="fas fa-user"></i> Cook Profile</a></li>
+                    <li><a href="#"><i class="fas fa-cog"></i> Account Settings</a></li>
+                    <li><a href="#"><i class="fas fa-question-circle"></i> Help & Support</a></li>
+                </ul>
+                
+                <div class="sidebar-stats">
+                    <div class="stat-item">
+                        <span>Member Since:</span>
+                        <span class="stat-value">Mar 2023</span>
+                    </div>
+                    <div class="stat-item">
+                        <span>Completed Orders:</span>
+                        <span class="stat-value">87</span>
+                    </div>
+                    <div class="stat-item">
+                        <span>Total Earned:</span>
+                        <span class="stat-value">$3,245.50</span>
+                    </div>
+                    <div class="stat-item">
+                        <span>Next Payout:</span>
+                        <span class="stat-value">$284.75</span>
+                    </div>
+                </div>
+            </aside>
+            
+            <!-- Main Content -->
+            <div class="dashboard-main">
+                <!-- Dashboard Header -->
+                <div class="dashboard-header">
+                    <h1 class="dashboard-title">Bid & Earnings History</h1>
+                    
+                    <div class="date-filter">
+                        <button class="filter-btn active">Today</button>
+                        <button class="filter-btn">Week</button>
+                        <button class="filter-btn">Month</button>
+                        <button class="filter-btn">Quarter</button>
+                        <button class="filter-btn">Year</button>
+                        <button class="filter-btn"><i class="fas fa-calendar-alt"></i> Custom</button>
+                    </div>
+                </div>
+                
+                <!-- Stats Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon earnings">
+                            <i class="fas fa-dollar-sign"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>$284.75</h3>
+                            <div class="stat-label">Earnings This Month</div>
+                            <div class="stat-change positive">+12.5% from last month</div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon bids">
+                            <i class="fas fa-gavel"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>24</h3>
+                            <div class="stat-label">Bids This Month</div>
+                            <div class="stat-change positive">+8.3% from last month</div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon win-rate">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>68%</h3>
+                            <div class="stat-label">Bid Win Rate</div>
+                            <div class="stat-change positive">+5.2% from last month</div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon rating">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>4.7</h3>
+                            <div class="stat-label">Average Rating</div>
+                            <div class="stat-change negative">-0.1 from last month</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Charts -->
+                <div class="charts-container">
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3 class="chart-title">Earnings Trend</h3>
+                            <select style="padding: 8px 12px; border-radius: 8px; border: 1px solid var(--gray);">
+                                <option>Last 7 days</option>
+                                <option>Last 30 days</option>
+                                <option>Last 3 months</option>
+                            </select>
+                        </div>
+                        <canvas id="earningsChart" height="250"></canvas>
+                    </div>
+                    
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3 class="chart-title">Bid Success Rate</h3>
+                            <select style="padding: 8px 12px; border-radius: 8px; border: 1px solid var(--gray);">
+                                <option>Last 7 days</option>
+                                <option>Last 30 days</option>
+                                <option>Last 3 months</option>
+                            </select>
+                        </div>
+                        <canvas id="bidChart" height="250"></canvas>
+                    </div>
+                </div>
+                
+                <!-- Tabs -->
+                <div class="history-tabs-container">
+                    <div class="history-tabs">
+                        <button class="tab-btn active" data-tab="bid-history">Bid History</button>
+                        <button class="tab-btn" data-tab="earnings-history">Earnings History</button>
+                    </div>
+                    
+                    <!-- Bid History Tab -->
+                    <div class="tab-content active" id="bid-history">
+                        <div class="history-table-container">
+                            <table class="history-table">
+                                <thead>
+                                    <tr>
+                                        <th>Dish</th>
+                                        <th>Date</th>
+                                        <th>Bid Amount</th>
+                                        <th>Status</th>
+                                        <th>Customer</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>
+                                            <div class="dish-info">
+                                                <div class="dish-icon">
+                                                    <i class="fas fa-utensils"></i>
+                                                </div>
+                                                <div>
+                                                    <div style="font-weight: 600;">Spicy Pad Thai</div>
+                                                    <div style="font-size: 12px; color: var(--gray-dark);">For 2 people</div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>Today, 2:30 PM</td>
+                                        <td>$32.00</td>
+                                        <td><span class="bid-status status-won">Won</span></td>
+                                        <td>Alex Johnson</td>
+                                        <td><a href="#" style="color: var(--primary); text-decoration: none;">View Details</a></td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div class="dish-info">
+                                                <div class="dish-icon">
+                                                    <i class="fas fa-pizza-slice"></i>
+                                                </div>
+                                                <div>
+                                                    <div style="font-weight: 600;">Pepperoni Pizza</div>
+                                                    <div style="font-size: 12px; color: var(--gray-dark);">For 3 people</div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>Yesterday, 7:15 PM</td>
+                                        <td>$28.50</td>
+                                        <td><span class="bid-status status-lost">Lost</span></td>
+                                        <td>Mike Chen</td>
+                                        <td><a href="#" style="color: var(--primary); text-decoration: none;">View Details</a></td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div class="dish-info">
+                                                <div class="dish-icon">
+                                                    <i class="fas fa-drumstick-bite"></i>
+                                                </div>
+                                                <div>
+                                                    <div style="font-weight: 600;">Fried Chicken</div>
+                                                    <div style="font-size: 12px; color: var(--gray-dark);">For 4 people</div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>Oct 12, 6:45 PM</td>
+                                        <td>$42.00</td>
+                                        <td><span class="bid-status status-won">Won</span></td>
+                                        <td>Sarah Williams</td>
+                                        <td><a href="#" style="color: var(--primary); text-decoration: none;">View Details</a></td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div class="dish-info">
+                                                <div class="dish-icon">
+                                                    <i class="fas fa-burger"></i>
+                                                </div>
+                                                <div>
+                                                    <div style="font-weight: 600;">Beef Burgers</div>
+                                                    <div style="font-size: 12px; color: var(--gray-dark);">For 2 people</div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>Oct 10, 12:30 PM</td>
+                                        <td>$24.00</td>
+                                        <td><span class="bid-status status-pending">Pending</span></td>
+                                        <td>James Wilson</td>
+                                        <td><a href="#" style="color: var(--primary); text-decoration: none;">View Details</a></td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div class="dish-info">
+                                                <div class="dish-icon">
+                                                    <i class="fas fa-bowl-food"></i>
+                                                </div>
+                                                <div>
+                                                    <div style="font-weight: 600;">Chicken Soup</div>
+                                                    <div style="font-size: 12px; color: var(--gray-dark);">For 1 person</div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>Oct 8, 5:20 PM</td>
+                                        <td>$18.00</td>
+                                        <td><span class="bid-status status-expired">Expired</span></td>
+                                        <td>Emily Davis</td>
+                                        <td><a href="#" style="color: var(--primary); text-decoration: none;">View Details</a></td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div class="dish-info">
+                                                <div class="dish-icon">
+                                                    <i class="fas fa-ice-cream"></i>
+                                                </div>
+                                                <div>
+                                                    <div style="font-weight: 600;">Chocolate Cake</div>
+                                                    <div style="font-size: 12px; color: var(--gray-dark);">For 6 people</div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>Oct 5, 3:15 PM</td>
+                                        <td>$45.00</td>
+                                        <td><span class="bid-status status-won">Won</span></td>
+                                        <td>Robert Taylor</td>
+                                        <td><a href="#" style="color: var(--primary); text-decoration: none;">View Details</a></td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div class="dish-info">
+                                                <div class="dish-icon">
+                                                    <i class="fas fa-fish"></i>
+                                                </div>
+                                                <div>
+                                                    <div style="font-weight: 600;">Grilled Salmon</div>
+                                                    <div style="font-size: 12px; color: var(--gray-dark);">For 2 people</div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>Oct 3, 8:10 PM</td>
+                                        <td>$36.50</td>
+                                        <td><span class="bid-status status-lost">Lost</span></td>
+                                        <td>Lisa Anderson</td>
+                                        <td><a href="#" style="color: var(--primary); text-decoration: none;">View Details</a></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <div class="pagination">
+                            <button class="page-btn active">1</button>
+                            <button class="page-btn">2</button>
+                            <button class="page-btn">3</button>
+                            <button class="page-btn">4</button>
+                            <button class="page-btn"><i class="fas fa-chevron-right"></i></button>
+                        </div>
+                    </div>
+                    
+                    <!-- Earnings History Tab -->
+                    <div class="tab-content" id="earnings-history">
+                        <div class="history-table-container">
+                            <table class="history-table">
+                                <thead>
+                                    <tr>
+                                        <th>Order</th>
+                                        <th>Date Completed</th>
+                                        <th>Earnings</th>
+                                        <th>Platform Fee</th>
+                                        <th>Payout Status</th>
+                                        <th>Rating</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>
+                                            <div class="dish-info">
+                                                <div class="dish-icon">
+                                                    <i class="fas fa-utensils"></i>
+                                                </div>
+                                                <div>
+                                                    <div style="font-weight: 600;">Spicy Pad Thai</div>
+                                                    <div style="font-size: 12px; color: var(--gray-dark);">Order #CC-2847</div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>Today, 7:45 PM</td>
+                                        <td>
+                                            <div class="earning-amount">$32.00</div>
+                                            <div class="fee-amount">Fee: $4.80</div>
+                                        </td>
+                                        <td>
+                                            <div>$27.20</div>
+                                            <div class="fee-amount">Net after fee</div>
+                                        </td>
+                                        <td><span class="withdrawal-status status-pending-payment">Pending</span></td>
+                                        <td>
+                                            <div style="color: var(--warning);">
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                5.0
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div class="dish-info">
+                                                <div class="dish-icon">
+                                                    <i class="fas fa-drumstick-bite"></i>
+                                                </div>
+                                                <div>
+                                                    <div style="font-weight: 600;">Fried Chicken</div>
+                                                    <div style="font-size: 12px; color: var(--gray-dark);">Order #CC-2812</div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>Oct 13, 8:30 PM</td>
+                                        <td>
+                                            <div class="earning-amount">$42.00</div>
+                                            <div class="fee-amount">Fee: $6.30</div>
+                                        </td>
+                                        <td>
+                                            <div>$35.70</div>
+                                            <div class="fee-amount">Net after fee</div>
+                                        </td>
+                                        <td><span class="withdrawal-status status-paid">Paid</span></td>
+                                        <td>
+                                            <div style="color: var(--warning);">
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star-half-alt"></i>
+                                                4.5
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div class="dish-info">
+                                                <div class="dish-icon">
+                                                    <i class="fas fa-ice-cream"></i>
+                                                </div>
+                                                <div>
+                                                    <div style="font-weight: 600;">Chocolate Cake</div>
+                                                    <div style="font-size: 12px; color: var(--gray-dark);">Order #CC-2798</div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>Oct 8, 6:15 PM</td>
+                                        <td>
+                                            <div class="earning-amount">$45.00</div>
+                                            <div class="fee-amount">Fee: $6.75</div>
+                                        </td>
+                                        <td>
+                                            <div>$38.25</div>
+                                            <div class="fee-amount">Net after fee</div>
+                                        </td>
+                                        <td><span class="withdrawal-status status-paid">Paid</span></td>
+                                        <td>
+                                            <div style="color: var(--warning);">
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                5.0
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div class="dish-info">
+                                                <div class="dish-icon">
+                                                    <i class="fas fa-burger"></i>
+                                                </div>
+                                                <div>
+                                                    <div style="font-weight: 600;">Beef Burgers</div>
+                                                    <div style="font-size: 12px; color: var(--gray-dark);">Order #CC-2783</div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>Oct 5, 1:45 PM</td>
+                                        <td>
+                                            <div class="earning-amount">$38.00</div>
+                                            <div class="fee-amount">Fee: $5.70</div>
+                                        </td>
+                                        <td>
+                                            <div>$32.30</div>
+                                            <div class="fee-amount">Net after fee</div>
+                                        </td>
+                                        <td><span class="withdrawal-status status-paid">Paid</span></td>
+                                        <td>
+                                            <div style="color: var(--warning);">
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                5.0
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div class="dish-info">
+                                                <div class="dish-icon">
+                                                    <i class="fas fa-bowl-food"></i>
+                                                </div>
+                                                <div>
+                                                    <div style="font-weight: 600;">Vegetable Lasagna</div>
+                                                    <div style="font-size: 12px; color: var(--gray-dark);">Order #CC-2765</div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>Oct 2, 7:30 PM</td>
+                                        <td>
+                                            <div class="earning-amount">$28.00</div>
+                                            <div class="fee-amount">Fee: $4.20</div>
+                                        </td>
+                                        <td>
+                                            <div>$23.80</div>
+                                            <div class="fee-amount">Net after fee</div>
+                                        </td>
+                                        <td><span class="withdrawal-status status-paid">Paid</span></td>
+                                        <td>
+                                            <div style="color: var(--warning);">
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                5.0
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <!-- Earnings Summary -->
+                        <div style="background-color: #f8f9fa; border-radius: var(--radius); padding: 25px; margin-top: 30px;">
+                            <h3 style="margin-bottom: 20px;">Earnings Summary</h3>
+                            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px;">
+                                <div>
+                                    <div style="font-size: 14px; color: var(--gray-dark); margin-bottom: 5px;">Total Earnings (All Time)</div>
+                                    <div style="font-size: 2rem; font-weight: 700; color: var(--success);">$3,245.50</div>
+                                </div>
+                                <div>
+                                    <div style="font-size: 14px; color: var(--gray-dark); margin-bottom: 5px;">Available for Withdrawal</div>
+                                    <div style="font-size: 2rem; font-weight: 700; color: var(--primary);">$284.75</div>
+                                </div>
+                                <div>
+                                    <div style="font-size: 14px; color: var(--gray-dark); margin-bottom: 5px;">Next Payout Date</div>
+                                    <div style="font-size: 2rem; font-weight: 700; color: var(--dark);">Oct 31</div>
+                                </div>
+                                <div>
+                                    <button class="btn btn-primary" style="padding: 15px 25px; font-size: 16px; align-self: center;">
+                                        <i class="fas fa-wallet"></i> Request Payout
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Tab Switching
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        const tabContents = document.querySelectorAll('.tab-content');
+        
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const tabId = btn.getAttribute('data-tab');
+                
+                // Update active tab button
+                tabBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                
+                // Show active tab content
+                tabContents.forEach(content => {
+                    content.classList.remove('active');
+                    if (content.id === tabId) {
+                        content.classList.add('active');
+                    }
+                });
+            });
+        });
+        
+        // Date Filter Buttons
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                
+                // In a real app, this would filter the data
+                console.log(`Filtering by: ${btn.textContent}`);
+            });
+        });
+        
+        // Initialize Charts
+        const earningsCtx = document.getElementById('earningsChart').getContext('2d');
+        const earningsChart = new Chart(earningsCtx, {
+            type: 'line',
+            data: {
+                labels: ['Oct 1', 'Oct 5', 'Oct 10', 'Oct 15', 'Oct 20', 'Oct 25', 'Today'],
+                datasets: [{
+                    label: 'Daily Earnings',
+                    data: [45, 52, 38, 65, 72, 58, 32],
+                    backgroundColor: 'rgba(6, 214, 160, 0.1)',
+                    borderColor: 'rgba(6, 214, 160, 1)',
+                    borderWidth: 3,
+                    tension: 0.3,
+                    fill: true
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        grid: {
+                            color: 'rgba(0, 0, 0, 0.05)'
+                        },
+                        ticks: {
+                            callback: function(value) {
+                                return '$' + value;
+                            }
+                        }
+                    },
+                    x: {
+                        grid: {
+                            color: 'rgba(0, 0, 0, 0.05)'
+                        }
+                    }
+                }
+            }
+        });
+        
+        const bidCtx = document.getElementById('bidChart').getContext('2d');
+        const bidChart = new Chart(bidCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+                datasets: [
+                    {
+                        label: 'Won',
+                        data: [3, 4, 2, 5, 6, 4, 2],
+                        backgroundColor: 'rgba(6, 214, 160, 0.8)',
+                        borderRadius: 6
+                    },
+                    {
+                        label: 'Lost',
+                        data: [1, 2, 3, 1, 2, 1, 0],
+                        backgroundColor: 'rgba(239, 71, 111, 0.8)',
+                        borderRadius: 6
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        position: 'top',
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        grid: {
+                            color: 'rgba(0, 0, 0, 0.05)'
+                        },
+                        ticks: {
+                            stepSize: 1
+                        }
+                    },
+                    x: {
+                        grid: {
+                            color: 'rgba(0, 0, 0, 0.05)'
+                        }
+                    }
+                }
+            }
+        });
+        
+        // Pagination
+        const pageBtns = document.querySelectorAll('.page-btn');
+        pageBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Remove active class from all buttons
+                pageBtns.forEach(b => b.classList.remove('active'));
+                // Add active class to clicked button
+                btn.classList.add('active');
+                
+                // In a real app, this would load the corresponding page
+                console.log(`Loading page: ${btn.textContent}`);
+            });
+        });
+        
+        // Update stats periodically (simulating real-time updates)
+        function updateStats() {
+            // Randomly update earnings
+            const earningsElement = document.querySelector('.stat-card:nth-child(1) h3');
+            const currentEarnings = parseFloat(earningsElement.textContent.replace('$', ''));
+            const change = (Math.random() * 5) - 2; // Random change between -2 and +3
+            const newEarnings = Math.max(0, currentEarnings + change);
+            
+            earningsElement.textContent = '$' + newEarnings.toFixed(2);
+            
+            // Update bid count
+            const bidCountElement = document.querySelector('.stat-card:nth-child(2) h3');
+            const currentBids = parseInt(bidCountElement.textContent);
+            
+            // Occasionally add a new bid
+            if (Math.random() > 0.7) {
+                bidCountElement.textContent = currentBids + 1;
+                
+                // Add a visual indicator
+                bidCountElement.style.color = 'var(--success)';
+                setTimeout(() => {
+                    bidCountElement.style.color = '';
+                }, 1000);
+            }
+        }
+        
+        // Update stats every 30 seconds
+        setInterval(updateStats, 30000);
+    </script>
+</body>
+</html>

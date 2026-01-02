@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bid on Cravings | CraveConnect</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #FF6B35;
+            --primary-light: #FF8E53;
+            --secondary: #4ECDC4;
+            --accent: #FFD166;
+            --warning: #FF9F1C;
+            --success: #06D6A0;
+            --dark: #292F36;
+            --light: #F7FFF7;
+            --gray: #F0F0F0;
+            --gray-dark: #6C757D;
+            --shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            --shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.12);
+            --radius: 16px;
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: #f8f9fa;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        section {
+            padding: 40px 0;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            font-size: 16px;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+            box-shadow: var(--shadow);
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--primary-light);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+        
+        .btn-secondary:hover {
+            background-color: rgba(255, 107, 53, 0.1);
+            transform: translateY(-3px);
+        }
+        
+        .btn-success {
+            background-color: var(--success);
+            color: white;
+            box-shadow: var(--shadow);
+        }
+        
+        .btn-success:hover {
+            background-color: #05c995;
+            transform: translateY(-3px);
+        }
+        
+        /* Header & Navigation */
+        header {
+            padding: 20px 0;
+            background-color: white;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo span {
+            color: var(--dark);
+        }
+        
+        .logo-icon {
+            margin-right: 8px;
+            font-size: 24px;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: var(--transition);
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+        
+        .cook-profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background-color: rgba(255, 107, 53, 0.1);
+            padding: 8px 16px;
+            border-radius: 50px;
+        }
+        
+        .cook-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background-color: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+        
+        /* Main Layout */
+        .bidding-dashboard {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 30px;
+        }
+        
+        @media (max-width: 992px) {
+            .bidding-dashboard {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* Craving Details Card */
+        .craving-card {
+            background-color: white;
+            border-radius: var(--radius);
+            padding: 30px;
+            box-shadow: var(--shadow);
+            margin-bottom: 30px;
+            border-left: 5px solid var(--primary);
+        }
+        
+        .craving-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+        
+        .craving-title {
+            font-size: 1.8rem;
+            color: var(--dark);
+        }
+        
+        .craving-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--gray-dark);
+        }
+        
+        .meta-icon {
+            color: var(--primary);
+        }
+        
+        .badge {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        
+        .badge-primary {
+            background-color: rgba(255, 107, 53, 0.15);
+            color: var(--primary);
+        }
+        
+        .badge-warning {
+            background-color: rgba(255, 159, 28, 0.15);
+            color: var(--warning);
+        }
+        
+        .badge-success {
+            background-color: rgba(6, 214, 160, 0.15);
+            color: var(--success);
+        }
+        
+        .craving-details {
+            margin-bottom: 30px;
+        }
+        
+        .detail-item {
+            margin-bottom: 15px;
+        }
+        
+        .detail-label {
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 5px;
+            display: block;
+        }
+        
+        .detail-value {
+            color: var(--gray-dark);
+        }
+        
+        .video-preview {
+            background-color: var(--gray);
+            border-radius: var(--radius);
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 20px 0;
+            min-height: 180px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .video-preview:hover {
+            background-color: #e9ecef;
+        }
+        
+        .video-icon {
+            font-size: 48px;
+            color: var(--primary);
+        }
+        
+        .video-label {
+            margin-top: 10px;
+            text-align: center;
+            color: var(--gray-dark);
+        }
+        
+        /* Bidding Form */
+        .bidding-form-container {
+            background-color: white;
+            border-radius: var(--radius);
+            padding: 30px;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 100px;
+        }
+        
+        .form-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--gray);
+        }
+        
+        .form-title {
+            font-size: 1.5rem;
+            color: var(--dark);
+        }
+        
+        .bid-status {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .current-bid {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--dark);
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 14px 18px;
+            border-radius: 12px;
+            border: 2px solid var(--gray);
+            font-family: 'Poppins', sans-serif;
+            font-size: 16px;
+            transition: var(--transition);
+            background-color: white;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.2);
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .form-row .form-group {
+            flex: 1;
+        }
+        
+        .input-with-icon {
+            position: relative;
+        }
+        
+        .input-icon {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray-dark);
+        }
+        
+        .input-with-icon .form-control {
+            padding-left: 45px;
+        }
+        
+        .input-suffix {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray-dark);
+        }
+        
+        .submit-btn {
+            width: 100%;
+            margin-top: 10px;
+            font-size: 18px;
+            padding: 16px;
+        }
+        
+        .form-footer {
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid var(--gray);
+            color: var(--gray-dark);
+            font-size: 14px;
+        }
+        
+        /* Active Bids Section */
+        .active-bids-section {
+            margin-top: 40px;
+        }
+        
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+        
+        .section-title {
+            font-size: 1.5rem;
+            color: var(--dark);
+        }
+        
+        .bids-list {
+            display: grid;
+            gap: 20px;
+        }
+        
+        .bid-card {
+            background-color: white;
+            border-radius: var(--radius);
+            padding: 20px;
+            box-shadow: var(--shadow);
+            border-left: 4px solid var(--secondary);
+            transition: var(--transition);
+        }
+        
+        .bid-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .bid-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+        
+        .bid-card-title {
+            font-size: 1.2rem;
+            color: var(--dark);
+        }
+        
+        .bid-amount {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .bid-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .bid-status-badge {
+            font-size: 12px;
+            padding: 4px 10px;
+        }
+        
+        .bid-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            background-color: white;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+        
+        .empty-icon {
+            font-size: 60px;
+            color: var(--gray);
+            margin-bottom: 20px;
+        }
+        
+        /* Animation */
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .craving-header {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+            
+            .bid-card-header {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container nav-container">
+            <a href="#" class="logo">
+                <i class="fas fa-utensils logo-icon"></i>
+                Crave<span>Connect</span>
+            </a>
+            
+            <nav class="nav-links">
+                <a href="dashboard.html"><i class="fas fa-home"></i> Dashboard</a>
+                <a href="#" class="active"><i class="fas fa-gavel"></i> Active Cravings</a>
+                <a href="#"><i class="fas fa-history"></i> Bid History</a>
+                <a href="#"><i class="fas fa-chart-line"></i> Earnings</a>
+                <div class="cook-profile">
+                    <div class="cook-avatar">MC</div>
+                    <div>
+                        <div style="font-weight: 600;">Maria Cook</div>
+                        <div style="font-size: 12px; color: var(--primary);">Professional Cook</div>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+        <div class="bidding-dashboard">
+            <!-- Left Column: Craving Details -->
+            <div class="left-column">
+                <!-- Craving Details Card -->
+                <section class="craving-card">
+                    <div class="craving-header">
+                        <h1 class="craving-title">Spicy Pad Thai with Extra Peanuts</h1>
+                        <div class="badge badge-warning">3 Bids Placed</div>
+                    </div>
+                    
+                    <div class="craving-meta">
+                        <div class="meta-item">
+                            <i class="fas fa-users meta-icon"></i>
+                            <span>For 2 people</span>
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-clock meta-icon"></i>
+                            <span>Posted 2 hours ago</span>
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-map-marker-alt meta-icon"></i>
+                            <span>1.2 miles away</span>
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-dollar-sign meta-icon"></i>
+                            <span>Budget: $30-40</span>
+                        </div>
+                    </div>
+                    
+                    <div class="craving-details">
+                        <div class="detail-item">
+                            <span class="detail-label">Craving Description</span>
+                            <p class="detail-value">Looking for authentic Thai-style Pad Thai with extra peanuts and tofu. Prefer medium spice level. Must be vegetarian (no fish sauce).</p>
+                        </div>
+                        
+                        <div class="detail-item">
+                            <span class="detail-label">Special Instructions</span>
+                            <p class="detail-value">Please include fresh lime wedges and bean sprouts on the side. No cilantro (allergic).</p>
+                        </div>
+                        
+                        <div class="detail-item">
+                            <span class="detail-label">Delivery Time</span>
+                            <p class="detail-value">Needed by 7:30 PM today (within 3 hours)</p>
+                        </div>
+                    </div>
+                    
+                    <div class="video-preview" id="videoPreview">
+                        <div style="text-align: center;">
+                            <i class="fas fa-video video-icon"></i>
+                            <div class="video-label">Click to view location video</div>
+                        </div>
+                    </div>
+                    
+                    <div class="detail-item">
+                        <span class="detail-label">Customer Info</span>
+                        <div style="display: flex; align-items: center; gap: 10px; margin-top: 10px;">
+                            <div style="width: 40px; height: 40px; background-color: var(--gray); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div>
+                                <div style="font-weight: 600;">Alex Johnson</div>
+                                <div style="font-size: 14px; color: var(--gray-dark);">4.8 ★ (32 reviews)</div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Similar Cravings -->
+                <section>
+                    <h3 class="section-title">Similar Cravings Nearby</h3>
+                    <div class="bids-list">
+                        <div class="bid-card">
+                            <div class="bid-card-header">
+                                <div class="bid-card-title">Grandma's Chicken Soup</div>
+                                <div class="badge badge-primary">1.5 miles</div>
+                            </div>
+                            <div class="bid-meta">
+                                <span><i class="fas fa-users"></i> For 1 person</span>
+                                <span><i class="fas fa-clock"></i> 45 min ago</span>
+                            </div>
+                            <div style="color: var(--gray-dark); margin-bottom: 10px;">Budget: $15-25</div>
+                            <a href="#" class="btn btn-secondary" style="padding: 8px 20px; font-size: 14px;">Place Bid</a>
+                        </div>
+                        
+                        <div class="bid-card">
+                            <div class="bid-card-header">
+                                <div class="bid-card-title">Custom Birthday Cake</div>
+                                <div class="badge badge-primary">2.3 miles</div>
+                            </div>
+                            <div class="bid-meta">
+                                <span><i class="fas fa-users"></i> For 8-10 people</span>
+                                <span><i class="fas fa-clock"></i> 3 hours ago</span>
+                            </div>
+                            <div style="color: var(--gray-dark); margin-bottom: 10px;">Budget: $40-60</div>
+                            <a href="#" class="btn btn-secondary" style="padding: 8px 20px; font-size: 14px;">Place Bid</a>
+                        </div>
+                    </div>
+                </section>
+            </div>
+            
+            <!-- Right Column: Bidding Form & Active Bids -->
+            <div class="right-column">
+                <!-- Bidding Form -->
+                <section class="bidding-form-container">
+                    <div class="form-header">
+                        <h2 class="form-title">Place Your Bid</h2>
+                        <div class="bid-status">
+                            <div style="text-align: right;">
+                                <div style="font-size: 14px; color: var(--gray-dark);">Current lowest</div>
+                                <div class="current-bid">$32</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <form id="bidForm">
+                        <div class="form-group">
+                            <label for="bidAmount"><i class="fas fa-dollar-sign"></i> Your Bid Amount</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-dollar-sign input-icon"></i>
+                                <input type="number" id="bidAmount" class="form-control" min="1" max="100" step="0.01" placeholder="35.00" required>
+                                <span class="input-suffix">USD</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; margin-top: 5px;">
+                                <small style="color: var(--gray-dark);">Customer budget: $30-40</small>
+                                <small style="color: var(--primary); font-weight: 600;">Recommended: $32-36</small>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="dishName"><i class="fas fa-utensils"></i> Your Proposed Dish Name</label>
+                            <input type="text" id="dishName" class="form-control" placeholder="e.g., 'Authentic Pad Thai with Crispy Tofu'" value="Authentic Pad Thai with Crispy Tofu">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="dishDescription"><i class="fas fa-file-alt"></i> Dish Description</label>
+                            <textarea id="dishDescription" class="form-control" rows="3" placeholder="Describe what you'll prepare, ingredients, and any special touches...">I'll prepare authentic Pad Thai using fresh rice noodles, tamarind paste, palm sugar, and tofu. Will include extra roasted peanuts on the side with fresh lime wedges and bean sprouts. Cooked to medium spice level as requested.</textarea>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="prepTime"><i class="fas fa-clock"></i> Preparation Time</label>
+                                <div class="input-with-icon">
+                                    <i class="fas fa-clock input-icon"></i>
+                                    <input type="number" id="prepTime" class="form-control" min="15" max="180" step="5" value="45" required>
+                                    <span class="input-suffix">minutes</span>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="deliveryTime"><i class="fas fa-truck"></i> Delivery Time</label>
+                                <div class="input-with-icon">
+                                    <i class="fas fa-truck input-icon"></i>
+                                    <input type="text" id="deliveryTime" class="form-control" value="7:15 PM" required>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="notesToCustomer"><i class="fas fa-sticky-note"></i> Notes to Customer (Optional)</label>
+                            <textarea id="notesToCustomer" class="form-control" rows="2" placeholder="Any additional notes or questions for the customer...">I use only fresh vegetables and high-quality ingredients. Can adjust spice level if needed.</textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary submit-btn pulse">
+                            <i class="fas fa-gavel"></i> Submit Your Bid
+                        </button>
+                        
+                        <div class="form-footer">
+                            <p><i class="fas fa-lightbulb"></i> <strong>Tip:</strong> Competitive bids with detailed descriptions have 3x higher acceptance rate!</p>
+                            <p style="margin-top: 10px; font-size: 12px;">By placing a bid, you agree to prepare and deliver the meal if selected. You may cancel within 15 minutes of bid acceptance.</p>
+                        </div>
+                    </form>
+                </section>
+                
+                <!-- Active Bids Section -->
+                <section class="active-bids-section">
+                    <div class="section-header">
+                        <h3 class="section-title">Your Active Bids</h3>
+                        <a href="#" style="color: var(--primary); text-decoration: none; font-weight: 600;">View All</a>
+                    </div>
+                    
+                    <div class="bids-list">
+                        <div class="bid-card">
+                            <div class="bid-card-header">
+                                <div class="bid-card-title">Vegetarian Lasagna</div>
+                                <div class="bid-amount">$28</div>
+                            </div>
+                            <div class="bid-meta">
+                                <span><i class="fas fa-users"></i> For 3 people</span>
+                                <span><i class="fas fa-clock"></i> Bid placed 1 hour ago</span>
+                            </div>
+                            <div class="bid-status-badge badge badge-primary">Currently Winning</div>
+                            <div class="bid-actions">
+                                <button class="btn btn-secondary" style="padding: 8px 16px; font-size: 14px;">Edit Bid</button>
+                                <button class="btn" style="padding: 8px 16px; font-size: 14px; background-color: rgba(255, 0, 0, 0.1); color: #ff4757;">Withdraw</button>
+                            </div>
+                        </div>
+                        
+                        <div class="bid-card">
+                            <div class="bid-card-header">
+                                <div class="bid-card-title">Beef Burgers with Fries</div>
+                                <div class="bid-amount">$24</div>
+                            </div>
+                            <div class="bid-meta">
+                                <span><i class="fas fa-users"></i> For 2 people</span>
+                                <span><i class="fas fa-clock"></i> Bid placed 3 hours ago</span>
+                            </div>
+                            <div class="bid-status-badge badge badge-warning">Outbid by $2</div>
+                            <div class="bid-actions">
+                                <button class="btn btn-primary" style="padding: 8px 16px; font-size: 14px;">Increase Bid</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Empty State (hidden by default) -->
+                    <!-- <div class="empty-state">
+                        <i class="fas fa-gavel empty-icon"></i>
+                        <h3>No Active Bids</h3>
+                        <p>You haven't placed any bids yet. Browse cravings above and place your first bid!</p>
+                    </div> -->
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Form submission
+        const bidForm = document.getElementById('bidForm');
+        
+        bidForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // Get form values
+            const bidAmount = document.getElementById('bidAmount').value;
+            const dishName = document.getElementById('dishName').value;
+            const prepTime = document.getElementById('prepTime').value;
+            
+            // In a real app, this would send data to Firebase/backend
+            // For this demo, we'll show a success message
+            alert(`Success! Your bid of $${bidAmount} for "${dishName}" has been placed. The customer will be notified and you'll hear back within 30 minutes.`);
+            
+            // Reset form with new values
+            document.getElementById('bidAmount').value = '';
+            document.getElementById('dishName').value = '';
+            document.getElementById('dishDescription').value = '';
+            document.getElementById('prepTime').value = '45';
+            document.getElementById('deliveryTime').value = '7:15 PM';
+            document.getElementById('notesToCustomer').value = '';
+            
+            // Show success message on the button temporarily
+            const submitBtn = document.querySelector('.submit-btn');
+            const originalText = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<i class="fas fa-check"></i> Bid Placed Successfully!';
+            submitBtn.classList.remove('pulse');
+            submitBtn.style.backgroundColor = 'var(--success)';
+            
+            setTimeout(() => {
+                submitBtn.innerHTML = originalText;
+                submitBtn.classList.add('pulse');
+                submitBtn.style.backgroundColor = '';
+            }, 3000);
+        });
+        
+        // Video preview click
+        document.getElementById('videoPreview').addEventListener('click', () => {
+            alert('In the actual app, this would open the location video in a modal or new window. This helps cooks understand the exact delivery location and environment.');
+        });
+        
+        // Real-time bid amount suggestions
+        const bidAmountInput = document.getElementById('bidAmount');
+        const currentLowestBid = 32;
+        
+        bidAmountInput.addEventListener('input', () => {
+            const bidValue = parseFloat(bidAmountInput.value) || 0;
+            
+            // Highlight if bid is too low or too high
+            if (bidValue < 30) {
+                bidAmountInput.style.borderColor = '#ff4757';
+                bidAmountInput.style.boxShadow = '0 0 0 3px rgba(255, 71, 87, 0.2)';
+            } else if (bidValue > 40) {
+                bidAmountInput.style.borderColor = '#ff9f1c';
+                bidAmountInput.style.boxShadow = '0 0 0 3px rgba(255, 159, 28, 0.2)';
+            } else {
+                bidAmountInput.style.borderColor = '#4ECDC4';
+                bidAmountInput.style.boxShadow = '0 0 0 3px rgba(78, 205, 196, 0.2)';
+            }
+        });
+        
+        // Auto-fill suggested bid
+        document.querySelector('.submit-btn').addEventListener('mouseenter', () => {
+            if (!bidAmountInput.value) {
+                // Suggest a competitive bid (current lowest + 2)
+                bidAmountInput.value = (currentLowestBid + 2).toFixed(2);
+            }
+        });
+        
+        // Update current bid display every few seconds (simulating real-time updates)
+        function updateCurrentBid() {
+            const currentBidElement = document.querySelector('.current-bid');
+            const currentBid = parseFloat(currentBidElement.textContent.replace('$', ''));
+            
+            // Randomly adjust the current bid (simulating other cooks bidding)
+            const change = Math.random() > 0.7 ? (Math.random() > 0.5 ? 0.5 : -0.5) : 0;
+            const newBid = Math.max(30, currentBid + change);
+            
+            currentBidElement.textContent = '$' + newBid.toFixed(2);
+            
+            // Add animation if bid increased
+            if (change > 0) {
+                currentBidElement.style.color = '#ff4757';
+                setTimeout(() => {
+                    currentBidElement.style.color = 'var(--primary)';
+                }, 1000);
+            }
+        }
+        
+        // Update bid every 10 seconds
+        setInterval(updateCurrentBid, 10000);
+    </script>
+</body>
+</html>

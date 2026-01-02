@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login & Register | CraveConnect</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #FF6B35;
+            --primary-light: #FF8E53;
+            --secondary: #4ECDC4;
+            --accent: #FFD166;
+            --dark: #292F36;
+            --light: #F7FFF7;
+            --gray: #F0F0F0;
+            --gray-dark: #6C757D;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 15px 40px rgba(0, 0, 0, 0.15);
+            --radius: 20px;
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: #f8f9fa;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            background-image: linear-gradient(135deg, rgba(255, 107, 53, 0.05) 0%, rgba(78, 205, 196, 0.05) 100%);
+        }
+        
+        .auth-container {
+            width: 100%;
+            max-width: 1200px;
+            min-height: 700px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            background-color: white;
+        }
+        
+        @media (max-width: 992px) {
+            .auth-container {
+                grid-template-columns: 1fr;
+                max-width: 500px;
+            }
+        }
+        
+        /* Left Panel - Visual/Branding */
+        .auth-visual {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 60px;
+            color: white;
+        }
+        
+        .auth-visual::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1556910103-1c02745aae4d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80') no-repeat center center/cover;
+            opacity: 0.15;
+        }
+        
+        .auth-visual-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .auth-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .auth-logo i {
+            font-size: 32px;
+        }
+        
+        .auth-tagline {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 30px;
+            line-height: 1.3;
+        }
+        
+        .auth-features {
+            margin-top: 40px;
+        }
+        
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .feature-icon {
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .auth-image-credit {
+            position: absolute;
+            bottom: 20px;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            font-size: 12px;
+            opacity: 0.7;
+        }
+        
+        /* Right Panel - Forms */
+        .auth-forms {
+            padding: 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .auth-header {
+            margin-bottom: 40px;
+        }
+        
+        .auth-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            color: var(--dark);
+            margin-bottom: 10px;
+        }
+        
+        .auth-subtitle {
+            color: var(--gray-dark);
+        }
+        
+        /* User Type Toggle */
+        .user-type-toggle {
+            display: flex;
+            background-color: var(--gray);
+            border-radius: 50px;
+            padding: 5px;
+            margin-bottom: 30px;
+            width: fit-content;
+        }
+        
+        .user-type-btn {
+            padding: 12px 30px;
+            border-radius: 50px;
+            border: none;
+            background: none;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .user-type-btn.active {
+            background-color: white;
+            color: var(--primary);
+            box-shadow: var(--shadow);
+        }
+        
+        /* Forms */
+        .auth-form {
+            display: none;
+        }
+        
+        .auth-form.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--dark);
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 16px 20px;
+            border-radius: 12px;
+            border: 2px solid var(--gray);
+            font-family: 'Poppins', sans-serif;
+            font-size: 16px;
+            transition: var(--transition);
+            background-color: white;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.2);
+        }
+        
+        .input-with-icon {
+            position: relative;
+        }
+        
+        .input-icon {
+            position: absolute;
+            left: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray-dark);
+        }
+        
+        .input-with-icon .form-control {
+            padding-left: 50px;
+        }
+        
+        .password-toggle {
+            position: absolute;
+            right: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--gray-dark);
+            cursor: pointer;
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .form-row .form-group {
+            flex: 1;
+        }
+        
+        .remember-forgot {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+        
+        .remember-me {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .remember-me input {
+            width: 18px;
+            height: 18px;
+        }
+        
+        .forgot-password {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .forgot-password:hover {
+            text-decoration: underline;
+        }
+        
+        .btn-auth {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .btn-auth:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .btn-auth:active {
+            transform: translateY(-1px);
+        }
+        
+        .divider {
+            display: flex;
+            align-items: center;
+            margin: 30px 0;
+            color: var(--gray-dark);
+        }
+        
+        .divider::before, .divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background-color: var(--gray);
+        }
+        
+        .divider span {
+            padding: 0 15px;
+            font-size: 14px;
+        }
+        
+        .social-login {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .social-btn {
+            flex: 1;
+            padding: 15px;
+            border: 2px solid var(--gray);
+            border-radius: 12px;
+            background-color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .social-btn:hover {
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+        
+        .social-btn.google i {
+            color: #DB4437;
+        }
+        
+        .social-btn.facebook i {
+            color: #4267B2;
+        }
+        
+        .auth-switch {
+            text-align: center;
+            margin-top: 30px;
+            color: var(--gray-dark);
+        }
+        
+        .auth-switch a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            margin-left: 5px;
+        }
+        
+        .auth-switch a:hover {
+            text-decoration: underline;
+        }
+        
+        /* Cook-specific registration fields */
+        .cook-special-fields {
+            background-color: rgba(78, 205, 196, 0.05);
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-left: 4px solid var(--secondary);
+        }
+        
+        .cook-special-fields h4 {
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .specialty-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .tag {
+            padding: 8px 16px;
+            background-color: white;
+            border: 1px solid var(--gray);
+            border-radius: 50px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .tag:hover, .tag.selected {
+            background-color: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        /* Terms & Conditions */
+        .terms-agreement {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 25px;
+            font-size: 14px;
+        }
+        
+        .terms-agreement input {
+            margin-top: 4px;
+        }
+        
+        .terms-agreement a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+        
+        .terms-agreement a:hover {
+            text-decoration: underline;
+        }
+        
+        /* Validation messages */
+        .validation-message {
+            font-size: 14px;
+            margin-top: 5px;
+            display: none;
+        }
+        
+        .validation-message.error {
+            color: #e74c3c;
+            display: block;
+        }
+        
+        .validation-message.success {
+            color: #2ecc71;
+            display: block;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .auth-container {
+                min-height: auto;
+            }
+            
+            .auth-visual, .auth-forms {
+                padding: 40px 30px;
+            }
+            
+            .auth-visual {
+                min-height: 300px;
+            }
+            
+            .auth-tagline {
+                font-size: 1.5rem;
+            }
+            
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+            
+            .social-login {
+                flex-direction: column;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .auth-visual, .auth-forms {
+                padding: 30px 20px;
+            }
+            
+            .user-type-toggle {
+                width: 100%;
+            }
+            
+            .user-type-btn {
+                flex: 1;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="auth-container">
+        <!-- Left Visual Panel -->
+        <div class="auth-visual">
+            <div class="auth-visual-content">
+                <div class="auth-logo">
+                    <i class="fas fa-utensils"></i>
+                    CraveConnect
+                </div>
+                
+                <h2 class="auth-tagline">Where Food Cravings Meet Amazing Cooks</h2>
+                
+                <div class="auth-features">
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-utensils"></i>
+                        </div>
+                        <div>
+                            <h4>Crave Custom Meals</h4>
+                            <p>Get exactly what you're craving, prepared just for you</p>
+                        </div>
+                    </div>
+                    
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-chef-hat"></i>
+                        </div>
+                        <div>
+                            <h4>Earn From Your Kitchen</h4>
+                            <p>Turn your cooking passion into income</p>
+                        </div>
+                    </div>
+                    
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <div>
+                            <h4>Fast & Reliable</h4>
+                            <p>From craving to delivery in just a few hours</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="auth-image-credit">
+                Photo by Unsplash | Join our community of 10,000+ food lovers and cooks
+            </div>
+        </div>
+        
+        <!-- Right Forms Panel -->
+        <div class="auth-forms">
+            <div class="auth-header">
+                <h1 class="auth-title" id="formTitle">Welcome Back</h1>
+                <p class="auth-subtitle" id="formSubtitle">Sign in to access your account and continue your food journey</p>
+            </div>
+            
+            <!-- User Type Toggle -->
+            <div class="user-type-toggle">
+                <button class="user-type-btn active" id="userTypeBtn" data-type="user">
+                    <i class="fas fa-user"></i> Food Lover
+                </button>
+                <button class="user-type-btn" id="cookTypeBtn" data-type="cook">
+                    <i class="fas fa-chef-hat"></i> Cook/Chef
+                </button>
+            </div>
+            
+            <!-- Login Form -->
+            <form class="auth-form active" id="loginForm">
+                <div class="form-group">
+                    <label for="loginEmail"><i class="fas fa-envelope"></i> Email Address</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-envelope input-icon"></i>
+                        <input type="email" id="loginEmail" class="form-control" placeholder="you@example.com" required>
+                    </div>
+                    <div class="validation-message" id="loginEmailValidation"></div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="loginPassword"><i class="fas fa-lock"></i> Password</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-lock input-icon"></i>
+                        <input type="password" id="loginPassword" class="form-control" placeholder="Enter your password" required>
+                        <button type="button" class="password-toggle" id="loginPasswordToggle">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                    <div class="validation-message" id="loginPasswordValidation"></div>
+                </div>
+                
+                <div class="remember-forgot">
+                    <div class="remember-me">
+                        <input type="checkbox" id="rememberMe">
+                        <label for="rememberMe">Remember me</label>
+                    </div>
+                    <a href="#" class="forgot-password">Forgot password?</a>
+                </div>
+                
+                <button type="submit" class="btn-auth">
+                    <i class="fas fa-sign-in-alt"></i> Sign In
+                </button>
+                
+                <div class="divider">
+                    <span>Or continue with</span>
+                </div>
+                
+                <div class="social-login">
+                    <button type="button" class="social-btn google">
+                        <i class="fab fa-google"></i> Google
+                    </button>
+                    <button type="button" class="social-btn facebook">
+                        <i class="fab fa-facebook-f"></i> Facebook
+                    </button>
+                </div>
+                
+                <div class="auth-switch">
+                    Don't have an account? <a href="register.html" id="switchToRegister">Sign up</a>
+                </div>
+            </form>
+            
+            <!-- Registration Form -->
+            <form class="auth-form" id="registerForm">
+                <div class="form-group">
+                    <label for="registerName"><i class="fas fa-user"></i> Full Name</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-user input-icon"></i>
+                        <input type="text" id="registerName" class="form-control" placeholder="John Doe" required>
+                    </div>
+                    <div class="validation-message" id="registerNameValidation"></div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="registerEmail"><i class="fas fa-envelope"></i> Email Address</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-envelope input-icon"></i>
+                        <input type="email" id="registerEmail" class="form-control" placeholder="you@example.com" required>
+                    </div>
+                    <div class="validation-message" id="registerEmailValidation"></div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="registerPassword"><i class="fas fa-lock"></i> Password</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-lock input-icon"></i>
+                            <input type="password" id="registerPassword" class="form-control" placeholder="Create a password" required>
+                            <button type="button" class="password-toggle" id="registerPasswordToggle">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                        <div class="validation-message" id="registerPasswordValidation"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="registerConfirmPassword"><i class="fas fa-lock"></i> Confirm Password</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-lock input-icon"></i>
+                            <input type="password" id="registerConfirmPassword" class="form-control" placeholder="Confirm your password" required>
+                        </div>
+                        <div class="validation-message" id="registerConfirmPasswordValidation"></div>
+                    </div>
+                </div>
+                
+                <!-- Cook-specific fields (shown only when user type is cook) -->
+                <div class="cook-special-fields" id="cookSpecialFields" style="display: none;">
+                    <h4><i class="fas fa-chef-hat"></i> Cook Information</h4>
+                    
+                    <div class="form-group">
+                        <label for="cookExperience">Cooking Experience</label>
+                        <select id="cookExperience" class="form-control">
+                            <option value="">Select your experience level</option>
+                            <option value="home-cook">Home Cook</option>
+                            <option value="professional">Professional Chef</option>
+                            <option value="culinary-student">Culinary Student</option>
+                            <option value="food-enthusiast">Food Enthusiast</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Specialties (Select up to 3)</label>
+                        <div class="specialty-tags">
+                            <span class="tag" data-specialty="italian">Italian</span>
+                            <span class="tag" data-specialty="mexican">Mexican</span>
+                            <span class="tag" data-specialty="asian">Asian</span>
+                            <span class="tag" data-specialty="indian">Indian</span>
+                            <span class="tag" data-specialty="bbq">BBQ/Grill</span>
+                            <span class="tag" data-specialty="vegan">Vegan</span>
+                            <span class="tag" data-specialty="bakery">Bakery</span>
+                            <span class="tag" data-specialty="comfort">Comfort Food</span>
+                            <span class="tag" data-specialty="mediterranean">Mediterranean</span>
+                        </div>
+                        <input type="hidden" id="selectedSpecialties">
+                    </div>
+                </div>
+                
+                <div class="terms-agreement">
+                    <input type="checkbox" id="agreeTerms" required>
+                    <label for="agreeTerms">I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a></label>
+                </div>
+                
+                <button type="submit" class="btn-auth">
+                    <i class="fas fa-user-plus"></i> Create Account
+                </button>
+                
+                <div class="divider">
+                    <span>Or sign up with</span>
+                </div>
+                
+                <div class="social-login">
+                    <button type="button" class="social-btn google">
+                        <i class="fab fa-google"></i> Google
+                    </button>
+                    <button type="button" class="social-btn facebook">
+                        <i class="fab fa-facebook-f"></i> Facebook
+                    </button>
+                </div>
+                
+                <div class="auth-switch">
+                    Already have an account? <a href="#" id="switchToLogin">Sign in</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // DOM Elements
+        const loginForm = document.getElementById('loginForm');
+        const registerForm = document.getElementById('registerForm');
+        const switchToRegister = document.getElementById('switchToRegister');
+        const switchToLogin = document.getElementById('switchToLogin');
+        const userTypeBtn = document.getElementById('userTypeBtn');
+        const cookTypeBtn = document.getElementById('cookTypeBtn');
+        const cookSpecialFields = document.getElementById('cookSpecialFields');
+        const formTitle = document.getElementById('formTitle');
+        const formSubtitle = document.getElementById('formSubtitle');
+        
+        // Password visibility toggles
+        const loginPasswordToggle = document.getElementById('loginPasswordToggle');
+        const registerPasswordToggle = document.getElementById('registerPasswordToggle');
+        
+        // User type state
+        let currentUserType = 'user'; // 'user' or 'cook'
+        
+        // Form switching
+        switchToRegister.addEventListener('click', (e) => {
+            e.preventDefault();
+            loginForm.classList.remove('active');
+            registerForm.classList.add('active');
+            updateFormTitles('register');
+        });
+        
+        switchToLogin.addEventListener('click', (e) => {
+            e.preventDefault();
+            registerForm.classList.remove('active');
+            loginForm.classList.add('active');
+            updateFormTitles('login');
+        });
+        
+        // User type switching
+        userTypeBtn.addEventListener('click', () => {
+            if (currentUserType !== 'user') {
+                userTypeBtn.classList.add('active');
+                cookTypeBtn.classList.remove('active');
+                currentUserType = 'user';
+                cookSpecialFields.style.display = 'none';
+                updateFormTitles(loginForm.classList.contains('active') ? 'login' : 'register');
+            }
+        });
+        
+        cookTypeBtn.addEventListener('click', () => {
+            if (currentUserType !== 'cook') {
+                cookTypeBtn.classList.add('active');
+                userTypeBtn.classList.remove('active');
+                currentUserType = 'cook';
+                cookSpecialFields.style.display = 'block';
+                updateFormTitles(loginForm.classList.contains('active') ? 'login' : 'register');
+            }
+        });
+        
+        // Update form titles based on form type and user type
+        function updateFormTitles(formType) {
+            if (formType === 'login') {
+                formTitle.textContent = currentUserType === 'user' ? 'Welcome Back, Food Lover' : 'Welcome Back, Chef';
+                formSubtitle.textContent = currentUserType === 'user' 
+                    ? 'Sign in to post cravings and order custom meals' 
+                    : 'Sign in to manage your bids and cook profile';
+            } else {
+                formTitle.textContent = currentUserType === 'user' ? 'Join as a Food Lover' : 'Join as a Cook';
+                formSubtitle.textContent = currentUserType === 'user'
+                    ? 'Create an account to post cravings and discover amazing cooks'
+                    : 'Create a cook account to start earning from your kitchen';
+            }
+        }
+        
+        // Password visibility toggle
+        loginPasswordToggle.addEventListener('click', () => {
+            const passwordInput = document.getElementById('loginPassword');
+            const icon = loginPasswordToggle.querySelector('i');
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                icon.classList.remove('fa-eye');
+                icon.classList.add('fa-eye-slash');
+            } else {
+                passwordInput.type = 'password';
+                icon.classList.remove('fa-eye-slash');
+                icon.classList.add('fa-eye');
+            }
+        });
+        
+        registerPasswordToggle.addEventListener('click', () => {
+            const passwordInput = document.getElementById('registerPassword');
+            const icon = registerPasswordToggle.querySelector('i');
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                icon.classList.remove('fa-eye');
+                icon.classList.add('fa-eye-slash');
+            } else {
+                passwordInput.type = 'password';
+                icon.classList.remove('fa-eye-slash');
+                icon.classList.add('fa-eye');
+            }
+        });
+        
+        // Specialty tag selection
+        const specialtyTags = document.querySelectorAll('.tag');
+        const selectedSpecialtiesInput = document.getElementById('selectedSpecialties');
+        let selectedSpecialties = [];
+        
+        specialtyTags.forEach(tag => {
+            tag.addEventListener('click', () => {
+                const specialty = tag.getAttribute('data-specialty');
+                
+                if (tag.classList.contains('selected')) {
+                    tag.classList.remove('selected');
+                    selectedSpecialties = selectedSpecialties.filter(s => s !== specialty);
+                } else {
+                    if (selectedSpecialties.length < 3) {
+                        tag.classList.add('selected');
+                        selectedSpecialties.push(specialty);
+                    } else {
+                        showValidationMessage('specialtyValidation', 'You can select up to 3 specialties', 'error');
+                        setTimeout(() => {
+                            hideValidationMessage('specialtyValidation');
+                        }, 3000);
+                    }
+                }
+                
+                selectedSpecialtiesInput.value = selectedSpecialties.join(',');
+            });
+        });
+        
+        // Form validation functions
+        function validateEmail(email) {
+            const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return re.test(email);
+        }
+        
+        function validatePassword(password) {
+            // At least 8 characters, 1 uppercase, 1 lowercase, 1 number
+            const re = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)[a-zA-Z\d]{8,}$/;
+            return re.test(password);
+        }
+        
+        function showValidationMessage(elementId, message, type) {
+            const element = document.getElementById(elementId);
+            element.textContent = message;
+            element.className = `validation-message ${type}`;
+        }
+        
+        function hideValidationMessage(elementId) {
+            const element = document.getElementById(elementId);
+            element.className = 'validation-message';
+            element.textContent = '';
+        }
+        
+        // Login form submission
+        loginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            let isValid = true;
+            
+            // Validate email
+            if (!validateEmail(email)) {
+                showValidationMessage('loginEmailValidation', 'Please enter a valid email address', 'error');
+                isValid = false;
+            } else {
+                hideValidationMessage('loginEmailValidation');
+            }
+            
+            // Validate password
+            if (password.length < 6) {
+                showValidationMessage('loginPasswordValidation', 'Password must be at least 6 characters', 'error');
+                isValid = false;
+            } else {
+                hideValidationMessage('loginPasswordValidation');
+            }
+            
+            if (isValid) {
+                // Simulate API call
+                const submitBtn = loginForm.querySelector('.btn-auth');
+                const originalText = submitBtn.innerHTML;
+                
+                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Signing In...';
+                submitBtn.disabled = true;
+                
+                // Simulate API delay
+                setTimeout(() => {
+                    // In a real app, this would be a Firebase Auth call
+                    alert(`Successfully logged in as ${currentUserType === 'user' ? 'Food Lover' : 'Cook'}! Redirecting to dashboard...`);
+                    
+                    // Reset button
+                    submitBtn.innerHTML = originalText;
+                    submitBtn.disabled = false;
+                    
+                    // In a real app, redirect to dashboard
+                    // window.location.href = currentUserType === 'user' ? '/user-dashboard.html' : '/cook-dashboard.html';
+                }, 1500);
+            }
+        });
+        
+        // Registration form submission
+        registerForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const name = document.getElementById('registerName').value;
+            const email = document.getElementById('registerEmail').value;
+            const password = document.getElementById('registerPassword').value;
+            const confirmPassword = document.getElementById('registerConfirmPassword').value;
+            const agreeTerms = document.getElementById('agreeTerms').checked;
+            
+            let isValid = true;
+            
+            // Validate name
+            if (name.trim().length < 2) {
+                showValidationMessage('registerNameValidation', 'Please enter your full name', 'error');
+                isValid = false;
+            } else {
+                hideValidationMessage('registerNameValidation');
+            }
+            
+            // Validate email
+            if (!validateEmail(email)) {
+                showValidationMessage('registerEmailValidation', 'Please enter a valid email address', 'error');
+                isValid = false;
+            } else {
+                hideValidationMessage('registerEmailValidation');
+            }
+            
+            // Validate password
+            if (!validatePassword(password)) {
+                showValidationMessage('registerPasswordValidation', 'Password must be at least 8 characters with uppercase, lowercase, and a number', 'error');
+                isValid = false;
+            } else {
+                hideValidationMessage('registerPasswordValidation');
+            }
+            
+            // Validate password confirmation
+            if (password !== confirmPassword) {
+                showValidationMessage('registerConfirmPasswordValidation', 'Passwords do not match', 'error');
+                isValid = false;
+            } else {
+                hideValidationMessage('registerConfirmPasswordValidation');
+            }
+            
+            // Validate terms agreement
+            if (!agreeTerms) {
+                alert('Please agree to the Terms of Service and Privacy Policy');
+                isValid = false;
+            }
+            
+            if (isValid) {
+                // Simulate API call
+                const submitBtn = registerForm.querySelector('.btn-auth');
+                const originalText = submitBtn.innerHTML;
+                
+                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Creating Account...';
+                submitBtn.disabled = true;
+                
+                // Prepare registration data
+                const userData = {
+                    name,
+                    email,
+                    userType: currentUserType,
+                    createdAt: new Date().toISOString()
+                };
+                
+                // Add cook-specific data if applicable
+                if (currentUserType === 'cook') {
+                    userData.experience = document.getElementById('cookExperience').value;
+                    userData.specialties = selectedSpecialties;
+                }
+                
+                // Simulate API delay
+                setTimeout(() => {
+                    // In a real app, this would be a Firebase Auth call
+                    console.log('Registration data:', userData);
+                    
+                    alert(`Account created successfully! Welcome to CraveConnect as a ${currentUserType === 'user' ? 'Food Lover' : 'Cook'}. Please check your email to verify your account.`);
+                    
+                    // Reset form and switch to login
+                    registerForm.reset();
+                    selectedSpecialties = [];
+                    selectedSpecialtiesInput.value = '';
+                    specialtyTags.forEach(tag => tag.classList.remove('selected'));
+                    
+                    // Reset button
+                    submitBtn.innerHTML = originalText;
+                    submitBtn.disabled = false;
+                    
+                    // Switch to login form
+                    registerForm.classList.remove('active');
+                    loginForm.classList.add('active');
+                    updateFormTitles('login');
+                    
+                    // Pre-fill email in login form
+                    document.getElementById('loginEmail').value = email;
+                }, 2000);
+            }
+        });
+        
+        // Social login buttons
+        document.querySelectorAll('.social-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const provider = btn.classList.contains('google') ? 'Google' : 'Facebook';
+                alert(`In the real app, this would authenticate with ${provider}. For now, please use the form above.`);
+            });
+        });
+        
+        // Forgot password link
+        document.querySelector('.forgot-password').addEventListener('click', (e) => {
+            e.preventDefault();
+            const email = prompt('Please enter your email address to reset your password:');
+            if (email && validateEmail(email)) {
+                alert(`Password reset link has been sent to ${email}. Please check your inbox.`);
+            } else if (email) {
+                alert('Please enter a valid email address.');
+            }
+        });
+        
+        // Initialize form titles
+        updateFormTitles('login');
+    </script>
+</body>
+</html>

@@ -1,0 +1,1450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | CraveConnect</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #FF6B35;
+            --primary-light: #FF8E53;
+            --secondary: #4ECDC4;
+            --accent: #FFD166;
+            --dark: #292F36;
+            --light: #F7FFF7;
+            --gray: #F0F0F0;
+            --gray-dark: #6C757D;
+            --success: #06D6A0;
+            --warning: #FF9F1C;
+            --danger: #EF476F;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 15px 40px rgba(0, 0, 0, 0.15);
+            --radius: 20px;
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: #f8f9fa;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            background-image: linear-gradient(135deg, rgba(255, 107, 53, 0.05) 0%, rgba(78, 205, 196, 0.05) 100%);
+        }
+        
+        .register-container {
+            width: 100%;
+            max-width: 1000px;
+            min-height: 800px;
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            background-color: white;
+        }
+        
+        @media (max-width: 992px) {
+            .register-container {
+                grid-template-columns: 1fr;
+                max-width: 600px;
+            }
+        }
+        
+        /* Left Panel - Visual/Branding */
+        .register-visual {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 50px;
+            color: white;
+        }
+        
+        .register-visual::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1556910103-1c02745aae4d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80') no-repeat center center/cover;
+            opacity: 0.15;
+        }
+        
+        .register-visual-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+        }
+        
+        .register-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .register-logo i {
+            font-size: 32px;
+        }
+        
+        .register-tagline {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 40px;
+            line-height: 1.3;
+        }
+        
+        .user-type-visual {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .user-type-card {
+            background-color: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border-radius: var(--radius);
+            padding: 25px;
+            text-align: center;
+            width: 180px;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 2px solid transparent;
+        }
+        
+        .user-type-card:hover {
+            transform: translateY(-5px);
+            background-color: rgba(255, 255, 255, 0.25);
+        }
+        
+        .user-type-card.active {
+            background-color: rgba(255, 255, 255, 0.3);
+            border-color: white;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .user-type-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .user-type-card h4 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+        
+        .register-features {
+            margin-top: 40px;
+        }
+        
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .feature-icon {
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .register-image-credit {
+            position: absolute;
+            bottom: 20px;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            font-size: 12px;
+            opacity: 0.7;
+        }
+        
+        /* Right Panel - Registration Form */
+        .register-form-container {
+            padding: 50px;
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+            max-height: 800px;
+        }
+        
+        .register-header {
+            margin-bottom: 30px;
+        }
+        
+        .register-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            color: var(--dark);
+            margin-bottom: 10px;
+        }
+        
+        .register-subtitle {
+            color: var(--gray-dark);
+        }
+        
+        /* Progress Bar */
+        .progress-bar {
+            margin-bottom: 40px;
+        }
+        
+        .progress-steps {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            margin-bottom: 20px;
+        }
+        
+        .progress-steps::before {
+            content: '';
+            position: absolute;
+            top: 15px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background-color: var(--gray);
+            z-index: 1;
+        }
+        
+        .progress-line {
+            position: absolute;
+            top: 15px;
+            left: 0;
+            height: 3px;
+            background-color: var(--primary);
+            z-index: 2;
+            transition: var(--transition);
+        }
+        
+        .step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            z-index: 3;
+        }
+        
+        .step-number {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background-color: white;
+            border: 3px solid var(--gray);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            color: var(--gray-dark);
+            margin-bottom: 8px;
+            transition: var(--transition);
+        }
+        
+        .step.active .step-number {
+            border-color: var(--primary);
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .step.completed .step-number {
+            border-color: var(--primary);
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .step.completed .step-number::after {
+            content: '✓';
+        }
+        
+        .step-label {
+            font-size: 12px;
+            color: var(--gray-dark);
+            text-align: center;
+        }
+        
+        .step.active .step-label {
+            color: var(--dark);
+            font-weight: 600;
+        }
+        
+        /* Forms */
+        .form-section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .form-section.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--dark);
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 16px 20px;
+            border-radius: 12px;
+            border: 2px solid var(--gray);
+            font-family: 'Poppins', sans-serif;
+            font-size: 16px;
+            transition: var(--transition);
+            background-color: white;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.2);
+        }
+        
+        .input-with-icon {
+            position: relative;
+        }
+        
+        .input-icon {
+            position: absolute;
+            left: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray-dark);
+        }
+        
+        .input-with-icon .form-control {
+            padding-left: 50px;
+        }
+        
+        .password-toggle {
+            position: absolute;
+            right: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--gray-dark);
+            cursor: pointer;
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .form-row .form-group {
+            flex: 1;
+        }
+        
+        /* Special Fields */
+        .special-fields {
+            background-color: rgba(78, 205, 196, 0.05);
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-left: 4px solid var(--secondary);
+        }
+        
+        .special-fields h4 {
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .specialty-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .tag {
+            padding: 8px 16px;
+            background-color: white;
+            border: 1px solid var(--gray);
+            border-radius: 50px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .tag:hover, .tag.selected {
+            background-color: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        .availability-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .availability-day {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 12px;
+            background-color: white;
+            border: 1px solid var(--gray);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .availability-day:hover {
+            border-color: var(--primary);
+        }
+        
+        .availability-day.selected {
+            background-color: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        .availability-day .day-name {
+            font-weight: 600;
+            font-size: 14px;
+        }
+        
+        .availability-day .day-hours {
+            font-size: 12px;
+            margin-top: 5px;
+        }
+        
+        /* Terms & Conditions */
+        .terms-agreement {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 25px;
+            font-size: 14px;
+        }
+        
+        .terms-agreement input {
+            margin-top: 4px;
+        }
+        
+        .terms-agreement a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+        
+        .terms-agreement a:hover {
+            text-decoration: underline;
+        }
+        
+        /* Form Navigation */
+        .form-navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+        }
+        
+        .btn-nav {
+            padding: 14px 30px;
+            border-radius: 12px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 2px solid var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .btn-prev {
+            background-color: white;
+            color: var(--primary);
+        }
+        
+        .btn-prev:hover {
+            background-color: rgba(255, 107, 53, 0.1);
+        }
+        
+        .btn-next, .btn-submit {
+            background-color: var(--primary);
+            color: white;
+            box-shadow: var(--shadow);
+        }
+        
+        .btn-next:hover, .btn-submit:hover {
+            background-color: var(--primary-light);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        /* Validation messages */
+        .validation-message {
+            font-size: 14px;
+            margin-top: 5px;
+            display: none;
+        }
+        
+        .validation-message.error {
+            color: var(--danger);
+            display: block;
+        }
+        
+        .validation-message.success {
+            color: var(--success);
+            display: block;
+        }
+        
+        /* Password strength meter */
+        .password-strength {
+            margin-top: 10px;
+        }
+        
+        .strength-meter {
+            height: 6px;
+            background-color: var(--gray);
+            border-radius: 3px;
+            margin-bottom: 5px;
+            overflow: hidden;
+        }
+        
+        .strength-fill {
+            height: 100%;
+            width: 0%;
+            border-radius: 3px;
+            transition: var(--transition);
+        }
+        
+        .strength-text {
+            font-size: 12px;
+            color: var(--gray-dark);
+        }
+        
+        /* Login Link */
+        .login-link {
+            text-align: center;
+            margin-top: 30px;
+            color: var(--gray-dark);
+        }
+        
+        .login-link a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            margin-left: 5px;
+        }
+        
+        .login-link a:hover {
+            text-decoration: underline;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .register-container {
+                min-height: auto;
+            }
+            
+            .register-visual, .register-form-container {
+                padding: 40px 30px;
+            }
+            
+            .register-visual {
+                min-height: 400px;
+            }
+            
+            .register-tagline {
+                font-size: 1.5rem;
+            }
+            
+            .user-type-visual {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+            
+            .progress-steps {
+                gap: 10px;
+            }
+            
+            .step-label {
+                font-size: 10px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .register-visual, .register-form-container {
+                padding: 30px 20px;
+            }
+            
+            .availability-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .btn-nav {
+                padding: 12px 20px;
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="register-container">
+        <!-- Left Visual Panel -->
+        <div class="register-visual">
+            <div class="register-visual-content">
+                <div class="register-logo">
+                    <i class="fas fa-utensils"></i>
+                    CraveConnect
+                </div>
+                
+                <h2 class="register-tagline">Join Our Food Community</h2>
+                
+                <div class="user-type-visual">
+                    <div class="user-type-card active" id="userTypeFoodLover">
+                        <div class="user-type-icon">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <h4>Food Lover</h4>
+                        <p style="font-size: 13px; opacity: 0.9;">Post cravings, order custom meals</p>
+                    </div>
+                    
+                    <div class="user-type-card" id="userTypeCook">
+                        <div class="user-type-icon">
+                            <i class="fas fa-chef-hat"></i>
+                        </div>
+                        <h4>Cook/Chef</h4>
+                        <p style="font-size: 13px; opacity: 0.9;">Earn from your cooking skills</p>
+                    </div>
+                </div>
+                
+                <div class="register-features">
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-utensils"></i>
+                        </div>
+                        <div style="text-align: left;">
+                            <h4>Custom Food Experiences</h4>
+                            <p style="font-size: 14px; opacity: 0.9;">Get exactly what you're craving, prepared just for you</p>
+                        </div>
+                    </div>
+                    
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <div style="text-align: left;">
+                            <h4>Secure & Trusted</h4>
+                            <p style="font-size: 14px; opacity: 0.9;">Verified cooks and secure payments</p>
+                        </div>
+                    </div>
+                    
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <div style="text-align: left;">
+                            <h4>Fast & Reliable</h4>
+                            <p style="font-size: 14px; opacity: 0.9;">From craving to delivery in just a few hours</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="register-image-credit">
+                Join our community of 10,000+ food lovers and cooks
+            </div>
+        </div>
+        
+        <!-- Right Panel - Registration Form -->
+        <div class="register-form-container">
+            <div class="register-header">
+                <h1 class="register-title" id="formTitle">Create Your Account</h1>
+                <p class="register-subtitle" id="formSubtitle">Join as a Food Lover to post cravings and order custom meals</p>
+            </div>
+            
+            <!-- Progress Bar -->
+            <div class="progress-bar">
+                <div class="progress-steps">
+                    <div class="progress-line" id="progressLine" style="width: 33%;"></div>
+                    <div class="step active" id="step1">
+                        <div class="step-number">1</div>
+                        <div class="step-label">Account</div>
+                    </div>
+                    <div class="step" id="step2">
+                        <div class="step-number">2</div>
+                        <div class="step-label">Profile</div>
+                    </div>
+                    <div class="step" id="step3">
+                        <div class="step-number">3</div>
+                        <div class="step-label">Complete</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Step 1: Account Information -->
+            <div class="form-section active" id="step1Form">
+                <h3 style="margin-bottom: 20px; color: var(--dark);">Account Information</h3>
+                
+                <div class="form-group">
+                    <label for="fullName"><i class="fas fa-user"></i> Full Name</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-user input-icon"></i>
+                        <input type="text" id="fullName" class="form-control" placeholder="John Doe" required>
+                    </div>
+                    <div class="validation-message" id="fullNameValidation"></div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email"><i class="fas fa-envelope"></i> Email Address</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-envelope input-icon"></i>
+                        <input type="email" id="email" class="form-control" placeholder="you@example.com" required>
+                    </div>
+                    <div class="validation-message" id="emailValidation"></div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="password"><i class="fas fa-lock"></i> Password</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-lock input-icon"></i>
+                            <input type="password" id="password" class="form-control" placeholder="Create a password" required>
+                            <button type="button" class="password-toggle" id="passwordToggle">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                        <div class="password-strength">
+                            <div class="strength-meter">
+                                <div class="strength-fill" id="passwordStrengthFill"></div>
+                            </div>
+                            <div class="strength-text" id="passwordStrengthText">Password strength</div>
+                        </div>
+                        <div class="validation-message" id="passwordValidation"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="confirmPassword"><i class="fas fa-lock"></i> Confirm Password</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-lock input-icon"></i>
+                            <input type="password" id="confirmPassword" class="form-control" placeholder="Confirm your password" required>
+                        </div>
+                        <div class="validation-message" id="confirmPasswordValidation"></div>
+                    </div>
+                </div>
+                
+                <div class="form-navigation">
+                    <div></div> <!-- Empty div for spacing -->
+                    <button type="button" class="btn-nav btn-next" id="nextStep1">
+                        Next Step <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Step 2: Profile Information -->
+            <div class="form-section" id="step2Form">
+                <h3 style="margin-bottom: 20px; color: var(--dark);">Profile Information</h3>
+                
+                <!-- Common Fields -->
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="phone"><i class="fas fa-phone"></i> Phone Number</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-phone input-icon"></i>
+                            <input type="tel" id="phone" class="form-control" placeholder="(123) 456-7890">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="location"><i class="fas fa-map-marker-alt"></i> Location (City)</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-map-marker-alt input-icon"></i>
+                            <input type="text" id="location" class="form-control" placeholder="New York">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="profileBio"><i class="fas fa-edit"></i> Bio/Description</label>
+                    <textarea id="profileBio" class="form-control" rows="3" placeholder="Tell us a bit about yourself..."></textarea>
+                    <small style="color: var(--gray-dark); display: block; margin-top: 5px;">Max 200 characters</small>
+                </div>
+                
+                <!-- Cook-Specific Fields -->
+                <div class="special-fields" id="cookFields" style="display: none;">
+                    <h4><i class="fas fa-chef-hat"></i> Cook Information</h4>
+                    
+                    <div class="form-group">
+                        <label for="cookExperience">Cooking Experience</label>
+                        <select id="cookExperience" class="form-control">
+                            <option value="">Select your experience level</option>
+                            <option value="home-cook">Home Cook</option>
+                            <option value="professional">Professional Chef</option>
+                            <option value="culinary-student">Culinary Student</option>
+                            <option value="food-enthusiast">Food Enthusiast</option>
+                            <option value="baker">Baker/Pastry Chef</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Specialties (Select up to 3)</label>
+                        <div class="specialty-tags">
+                            <span class="tag" data-specialty="italian">Italian</span>
+                            <span class="tag" data-specialty="mexican">Mexican</span>
+                            <span class="tag" data-specialty="asian">Asian</span>
+                            <span class="tag" data-specialty="indian">Indian</span>
+                            <span class="tag" data-specialty="bbq">BBQ/Grill</span>
+                            <span class="tag" data-specialty="vegan">Vegan</span>
+                            <span class="tag" data-specialty="bakery">Bakery</span>
+                            <span class="tag" data-specialty="comfort">Comfort Food</span>
+                            <span class="tag" data-specialty="mediterranean">Mediterranean</span>
+                            <span class="tag" data-specialty="seafood">Seafood</span>
+                            <span class="tag" data-specialty="desserts">Desserts</span>
+                        </div>
+                        <input type="hidden" id="selectedSpecialties">
+                        <small style="color: var(--gray-dark); display: block; margin-top: 5px;">Selected: <span id="selectedSpecialtiesCount">0</span>/3</small>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Availability</label>
+                        <div class="availability-grid">
+                            <div class="availability-day" data-day="mon">
+                                <div class="day-name">Mon</div>
+                                <div class="day-hours">9am-9pm</div>
+                            </div>
+                            <div class="availability-day" data-day="tue">
+                                <div class="day-name">Tue</div>
+                                <div class="day-hours">9am-9pm</div>
+                            </div>
+                            <div class="availability-day" data-day="wed">
+                                <div class="day-name">Wed</div>
+                                <div class="day-hours">9am-9pm</div>
+                            </div>
+                            <div class="availability-day" data-day="thu">
+                                <div class="day-name">Thu</div>
+                                <div class="day-hours">9am-9pm</div>
+                            </div>
+                            <div class="availability-day" data-day="fri">
+                                <div class="day-name">Fri</div>
+                                <div class="day-hours">9am-10pm</div>
+                            </div>
+                            <div class="availability-day" data-day="sat">
+                                <div class="day-name">Sat</div>
+                                <div class="day-hours">10am-10pm</div>
+                            </div>
+                            <div class="availability-day" data-day="sun">
+                                <div class="day-name">Sun</div>
+                                <div class="day-hours">10am-8pm</div>
+                            </div>
+                        </div>
+                        <input type="hidden" id="selectedAvailability">
+                    </div>
+                </div>
+                
+                <!-- Food Lover Specific Fields -->
+                <div class="special-fields" id="foodLoverFields">
+                    <h4><i class="fas fa-heart"></i> Food Preferences</h4>
+                    
+                    <div class="form-group">
+                        <label for="dietaryRestrictions">Dietary Restrictions</label>
+                        <select id="dietaryRestrictions" class="form-control" multiple style="height: auto; padding: 10px;">
+                            <option value="vegetarian">Vegetarian</option>
+                            <option value="vegan">Vegan</option>
+                            <option value="gluten-free">Gluten-Free</option>
+                            <option value="dairy-free">Dairy-Free</option>
+                            <option value="nut-free">Nut-Free</option>
+                            <option value="halal">Halal</option>
+                            <option value="kosher">Kosher</option>
+                        </select>
+                        <small style="color: var(--gray-dark); display: block; margin-top: 5px;">Hold Ctrl/Cmd to select multiple</small>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Favorite Cuisines</label>
+                        <div class="specialty-tags">
+                            <span class="tag" data-cuisine="italian">Italian</span>
+                            <span class="tag" data-cuisine="mexican">Mexican</span>
+                            <span class="tag" data-cuisine="asian">Asian</span>
+                            <span class="tag" data-cuisine="indian">Indian</span>
+                            <span class="tag" data-cuisine="american">American</span>
+                            <span class="tag" data-cuisine="mediterranean">Mediterranean</span>
+                            <span class="tag" data-cuisine="middle-eastern">Middle Eastern</span>
+                            <span class="tag" data-cuisine="fusion">Fusion</span>
+                        </div>
+                        <input type="hidden" id="favoriteCuisines">
+                    </div>
+                </div>
+                
+                <div class="terms-agreement">
+                    <input type="checkbox" id="agreeTerms" required>
+                    <label for="agreeTerms">I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>. I confirm that I am at least 18 years old.</label>
+                </div>
+                
+                <div class="form-navigation">
+                    <button type="button" class="btn-nav btn-prev" id="prevStep2">
+                        <i class="fas fa-arrow-left"></i> Previous
+                    </button>
+                    <button type="button" class="btn-nav btn-next" id="nextStep2">
+                        Next Step <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Step 3: Review & Complete -->
+            <div class="form-section" id="step3Form">
+                <h3 style="margin-bottom: 20px; color: var(--dark);">Review & Complete</h3>
+                
+                <div style="background-color: #f8f9fa; border-radius: var(--radius); padding: 25px; margin-bottom: 30px;">
+                    <h4 style="margin-bottom: 15px; color: var(--dark);">Account Summary</h4>
+                    
+                    <div id="reviewContent">
+                        <!-- Dynamic content will be inserted here -->
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="referralCode"><i class="fas fa-gift"></i> Referral Code (Optional)</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-gift input-icon"></i>
+                        <input type="text" id="referralCode" class="form-control" placeholder="Enter referral code if you have one">
+                    </div>
+                </div>
+                
+                <div class="terms-agreement">
+                    <input type="checkbox" id="marketingConsent">
+                    <label for="marketingConsent">I'd like to receive updates, special offers, and tips from CraveConnect via email.</label>
+                </div>
+                
+                <div class="form-navigation">
+                    <button type="button" class="btn-nav btn-prev" id="prevStep3">
+                        <i class="fas fa-arrow-left"></i> Previous
+                    </button>
+                    <button type="button" class="btn-nav btn-submit" id="submitRegistration">
+                        <i class="fas fa-check-circle"></i> Create Account
+                    </button>
+                </div>
+            </div>
+            
+            <div class="login-link">
+                Already have an account? <a href="#">Sign in here</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // DOM Elements
+        const userTypeFoodLover = document.getElementById('userTypeFoodLover');
+        const userTypeCook = document.getElementById('userTypeCook');
+        const cookFields = document.getElementById('cookFields');
+        const foodLoverFields = document.getElementById('foodLoverFields');
+        const formTitle = document.getElementById('formTitle');
+        const formSubtitle = document.getElementById('formSubtitle');
+        
+        // Step elements
+        const step1 = document.getElementById('step1');
+        const step2 = document.getElementById('step2');
+        const step3 = document.getElementById('step3');
+        const progressLine = document.getElementById('progressLine');
+        
+        // Form sections
+        const step1Form = document.getElementById('step1Form');
+        const step2Form = document.getElementById('step2Form');
+        const step3Form = document.getElementById('step3Form');
+        
+        // Navigation buttons
+        const nextStep1 = document.getElementById('nextStep1');
+        const nextStep2 = document.getElementById('nextStep2');
+        const prevStep2 = document.getElementById('prevStep2');
+        const prevStep3 = document.getElementById('prevStep3');
+        const submitRegistration = document.getElementById('submitRegistration');
+        
+        // User type state
+        let currentUserType = 'foodLover'; // 'foodLover' or 'cook'
+        
+        // Registration data object
+        const registrationData = {
+            userType: 'foodLover',
+            account: {},
+            profile: {},
+            preferences: {}
+        };
+        
+        // User type switching
+        userTypeFoodLover.addEventListener('click', () => {
+            if (currentUserType !== 'foodLover') {
+                userTypeFoodLover.classList.add('active');
+                userTypeCook.classList.remove('active');
+                currentUserType = 'foodLover';
+                registrationData.userType = 'foodLover';
+                
+                // Show/hide appropriate fields
+                cookFields.style.display = 'none';
+                foodLoverFields.style.display = 'block';
+                
+                // Update form titles
+                updateFormTitles();
+            }
+        });
+        
+        userTypeCook.addEventListener('click', () => {
+            if (currentUserType !== 'cook') {
+                userTypeCook.classList.add('active');
+                userTypeFoodLover.classList.remove('active');
+                currentUserType = 'cook';
+                registrationData.userType = 'cook';
+                
+                // Show/hide appropriate fields
+                cookFields.style.display = 'block';
+                foodLoverFields.style.display = 'none';
+                
+                // Update form titles
+                updateFormTitles();
+            }
+        });
+        
+        // Update form titles
+        function updateFormTitles() {
+            if (currentUserType === 'foodLover') {
+                formTitle.textContent = 'Join as a Food Lover';
+                formSubtitle.textContent = 'Create an account to post cravings and discover amazing cooks';
+            } else {
+                formTitle.textContent = 'Join as a Cook';
+                formSubtitle.textContent = 'Create a cook account to start earning from your kitchen';
+            }
+        }
+        
+        // Password visibility toggle
+        const passwordToggle = document.getElementById('passwordToggle');
+        passwordToggle.addEventListener('click', () => {
+            const passwordInput = document.getElementById('password');
+            const icon = passwordToggle.querySelector('i');
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                icon.classList.remove('fa-eye');
+                icon.classList.add('fa-eye-slash');
+            } else {
+                passwordInput.type = 'password';
+                icon.classList.remove('fa-eye-slash');
+                icon.classList.add('fa-eye');
+            }
+        });
+        
+        // Password strength checker
+        const passwordInput = document.getElementById('password');
+        const strengthFill = document.getElementById('passwordStrengthFill');
+        const strengthText = document.getElementById('passwordStrengthText');
+        
+        passwordInput.addEventListener('input', () => {
+            const password = passwordInput.value;
+            let strength = 0;
+            let text = 'Password strength';
+            let color = '#EF476F'; // Red
+            
+            // Check password strength
+            if (password.length >= 8) strength++;
+            if (/[A-Z]/.test(password)) strength++;
+            if (/[0-9]/.test(password)) strength++;
+            if (/[^A-Za-z0-9]/.test(password)) strength++;
+            
+            // Update strength meter
+            if (password.length === 0) {
+                strengthFill.style.width = '0%';
+                strengthFill.style.backgroundColor = '#F0F0F0';
+                strengthText.textContent = 'Password strength';
+                strengthText.style.color = '#6C757D';
+            } else {
+                if (strength === 1) {
+                    strengthFill.style.width = '25%';
+                    color = '#EF476F';
+                    text = 'Weak';
+                } else if (strength === 2) {
+                    strengthFill.style.width = '50%';
+                    color = '#FF9F1C';
+                    text = 'Fair';
+                } else if (strength === 3) {
+                    strengthFill.style.width = '75%';
+                    color = '#FFD166';
+                    text = 'Good';
+                } else if (strength >= 4) {
+                    strengthFill.style.width = '100%';
+                    color = '#06D6A0';
+                    text = 'Strong';
+                }
+                
+                strengthFill.style.backgroundColor = color;
+                strengthText.textContent = text;
+                strengthText.style.color = color;
+            }
+        });
+        
+        // Specialty tag selection for cooks
+        const specialtyTags = document.querySelectorAll('.specialty-tags .tag');
+        const selectedSpecialtiesInput = document.getElementById('selectedSpecialties');
+        const selectedSpecialtiesCount = document.getElementById('selectedSpecialtiesCount');
+        let selectedSpecialties = [];
+        
+        specialtyTags.forEach(tag => {
+            tag.addEventListener('click', () => {
+                const specialty = tag.getAttribute('data-specialty');
+                
+                if (tag.classList.contains('selected')) {
+                    tag.classList.remove('selected');
+                    selectedSpecialties = selectedSpecialties.filter(s => s !== specialty);
+                } else {
+                    if (selectedSpecialties.length < 3) {
+                        tag.classList.add('selected');
+                        selectedSpecialties.push(specialty);
+                    } else {
+                        alert('You can select up to 3 specialties');
+                    }
+                }
+                
+                selectedSpecialtiesInput.value = selectedSpecialties.join(',');
+                selectedSpecialtiesCount.textContent = selectedSpecialties.length;
+            });
+        });
+        
+        // Availability selection for cooks
+        const availabilityDays = document.querySelectorAll('.availability-day');
+        const selectedAvailabilityInput = document.getElementById('selectedAvailability');
+        let selectedAvailability = [];
+        
+        availabilityDays.forEach(day => {
+            day.addEventListener('click', () => {
+                const dayName = day.getAttribute('data-day');
+                
+                if (day.classList.contains('selected')) {
+                    day.classList.remove('selected');
+                    selectedAvailability = selectedAvailability.filter(d => d !== dayName);
+                } else {
+                    day.classList.add('selected');
+                    selectedAvailability.push(dayName);
+                }
+                
+                selectedAvailabilityInput.value = selectedAvailability.join(',');
+            });
+        });
+        
+        // Favorite cuisine selection for food lovers
+        const cuisineTags = document.querySelectorAll('#foodLoverFields .tag');
+        const favoriteCuisinesInput = document.getElementById('favoriteCuisines');
+        let favoriteCuisines = [];
+        
+        cuisineTags.forEach(tag => {
+            tag.addEventListener('click', () => {
+                const cuisine = tag.getAttribute('data-cuisine');
+                
+                if (tag.classList.contains('selected')) {
+                    tag.classList.remove('selected');
+                    favoriteCuisines = favoriteCuisines.filter(c => c !== cuisine);
+                } else {
+                    tag.classList.add('selected');
+                    favoriteCuisines.push(cuisine);
+                }
+                
+                favoriteCuisinesInput.value = favoriteCuisines.join(',');
+            });
+        });
+        
+        // Form validation functions
+        function validateEmail(email) {
+            const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return re.test(email);
+        }
+        
+        function validatePassword(password) {
+            // At least 8 characters, 1 uppercase, 1 lowercase, 1 number
+            const re = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)[a-zA-Z\d@$!%*?&]{8,}$/;
+            return re.test(password);
+        }
+        
+        function showValidationMessage(elementId, message, type) {
+            const element = document.getElementById(elementId);
+            element.textContent = message;
+            element.className = `validation-message ${type}`;
+        }
+        
+        function hideValidationMessage(elementId) {
+            const element = document.getElementById(elementId);
+            element.className = 'validation-message';
+            element.textContent = '';
+        }
+        
+        // Step navigation
+        let currentStep = 1;
+        
+        function goToStep(step) {
+            // Hide all forms
+            step1Form.classList.remove('active');
+            step2Form.classList.remove('active');
+            step3Form.classList.remove('active');
+            
+            // Remove active class from all steps
+            step1.classList.remove('active', 'completed');
+            step2.classList.remove('active', 'completed');
+            step3.classList.remove('active', 'completed');
+            
+            // Update progress line
+            if (step === 1) {
+                progressLine.style.width = '33%';
+                step1Form.classList.add('active');
+                step1.classList.add('active');
+            } else if (step === 2) {
+                progressLine.style.width = '66%';
+                step2Form.classList.add('active');
+                step1.classList.add('completed');
+                step2.classList.add('active');
+            } else if (step === 3) {
+                progressLine.style.width = '100%';
+                step3Form.classList.add('active');
+                step1.classList.add('completed');
+                step2.classList.add('completed');
+                step3.classList.add('active');
+                
+                // Update review content
+                updateReviewContent();
+            }
+            
+            currentStep = step;
+        }
+        
+        // Step 1 validation and navigation
+        nextStep1.addEventListener('click', () => {
+            const fullName = document.getElementById('fullName').value;
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            
+            let isValid = true;
+            
+            // Validate full name
+            if (fullName.trim().length < 2) {
+                showValidationMessage('fullNameValidation', 'Please enter your full name', 'error');
+                isValid = false;
+            } else {
+                hideValidationMessage('fullNameValidation');
+                registrationData.account.fullName = fullName;
+            }
+            
+            // Validate email
+            if (!validateEmail(email)) {
+                showValidationMessage('emailValidation', 'Please enter a valid email address', 'error');
+                isValid = false;
+            } else {
+                hideValidationMessage('emailValidation');
+                registrationData.account.email = email;
+            }
+            
+            // Validate password
+            if (!validatePassword(password)) {
+                showValidationMessage('passwordValidation', 'Password must be at least 8 characters with uppercase, lowercase, and a number', 'error');
+                isValid = false;
+            } else {
+                hideValidationMessage('passwordValidation');
+                registrationData.account.password = password;
+            }
+            
+            // Validate password confirmation
+            if (password !== confirmPassword) {
+                showValidationMessage('confirmPasswordValidation', 'Passwords do not match', 'error');
+                isValid = false;
+            } else {
+                hideValidationMessage('confirmPasswordValidation');
+            }
+            
+            if (isValid) {
+                goToStep(2);
+            }
+        });
+        
+        // Step 2 navigation
+        prevStep2.addEventListener('click', () => {
+            goToStep(1);
+        });
+        
+        nextStep2.addEventListener('click', () => {
+            // Collect profile data
+            registrationData.profile.phone = document.getElementById('phone').value;
+            registrationData.profile.location = document.getElementById('location').value;
+            registrationData.profile.bio = document.getElementById('profileBio').value;
+            
+            // Collect user type specific data
+            if (currentUserType === 'cook') {
+                registrationData.profile.experience = document.getElementById('cookExperience').value;
+                registrationData.profile.specialties = selectedSpecialties;
+                registrationData.profile.availability = selectedAvailability;
+            } else {
+                const dietarySelect = document.getElementById('dietaryRestrictions');
+                registrationData.preferences.dietaryRestrictions = Array.from(dietarySelect.selectedOptions).map(option => option.value);
+                registrationData.preferences.favoriteCuisines = favoriteCuisines;
+            }
+            
+            // Validate terms agreement
+            if (!document.getElementById('agreeTerms').checked) {
+                alert('Please agree to the Terms of Service and Privacy Policy');
+                return;
+            }
+            
+            goToStep(3);
+        });
+        
+        // Step 3 navigation
+        prevStep3.addEventListener('click', () => {
+            goToStep(2);
+        });
+        
+        // Update review content
+        function updateReviewContent() {
+            const reviewContent = document.getElementById('reviewContent');
+            let html = `
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px;">
+                    <div>
+                        <div style="font-weight: 600; color: var(--gray-dark); font-size: 14px;">Account Type</div>
+                        <div>${currentUserType === 'foodLover' ? 'Food Lover' : 'Cook/Chef'}</div>
+                    </div>
+                    <div>
+                        <div style="font-weight: 600; color: var(--gray-dark); font-size: 14px;">Name</div>
+                        <div>${registrationData.account.fullName}</div>
+                    </div>
+                    <div>
+                        <div style="font-weight: 600; color: var(--gray-dark); font-size: 14px;">Email</div>
+                        <div>${registrationData.account.email}</div>
+                    </div>
+                    <div>
+                        <div style="font-weight: 600; color: var(--gray-dark); font-size: 14px;">Location</div>
+                        <div>${registrationData.profile.location || 'Not specified'}</div>
+                    </div>
+                </div>
+            `;
+            
+            if (currentUserType === 'cook') {
+                html += `
+                    <div style="margin-bottom: 15px;">
+                        <div style="font-weight: 600; color: var(--gray-dark); font-size: 14px;">Experience</div>
+                        <div>${registrationData.profile.experience || 'Not specified'}</div>
+                    </div>
+                    <div style="margin-bottom: 15px;">
+                        <div style="font-weight: 600; color: var(--gray-dark); font-size: 14px;">Specialties</div>
+                        <div>${registrationData.profile.specialties && registrationData.profile.specialties.length > 0 ? registrationData.profile.specialties.join(', ') : 'None selected'}</div>
+                    </div>
+                `;
+            } else {
+                html += `
+                    <div style="margin-bottom: 15px;">
+                        <div style="font-weight: 600; color: var(--gray-dark); font-size: 14px;">Dietary Preferences</div>
+                        <div>${registrationData.preferences.dietaryRestrictions && registrationData.preferences.dietaryRestrictions.length > 0 ? registrationData.preferences.dietaryRestrictions.join(', ') : 'None selected'}</div>
+                    </div>
+                `;
+            }
+            
+            reviewContent.innerHTML = html;
+        }
+        
+        // Form submission
+        submitRegistration.addEventListener('click', () => {
+            // Add referral code and marketing consent
+            registrationData.referralCode = document.getElementById('referralCode').value;
+            registrationData.marketingConsent = document.getElementById('marketingConsent').checked;
+            
+            // Show loading state
+            const submitBtn = submitRegistration;
+            const originalText = submitBtn.innerHTML;
+            
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Creating Account...';
+            submitBtn.disabled = true;
+            
+            // Simulate API call
+            setTimeout(() => {
+                console.log('Registration data:', registrationData);
+                
+                // Show success message
+                alert(`Account created successfully! Welcome to CraveConnect as a ${currentUserType === 'foodLover' ? 'Food Lover' : 'Cook'}. Please check your email to verify your account.`);
+                
+                // In a real app, this would redirect to the appropriate dashboard
+                // window.location.href = currentUserType === 'foodLover' ? '/user-dashboard.html' : '/cook-dashboard.html';
+                
+                // Reset button (in case of error in real app)
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+                
+                // For demo purposes, reset form after 3 seconds
+                setTimeout(() => {
+                    // Reset form
+                    document.querySelectorAll('input, textarea, select').forEach(element => {
+                        if (element.type !== 'button' && element.type !== 'submit') {
+                            element.value = '';
+                        }
+                    });
+                    
+                    document.querySelectorAll('.tag, .availability-day').forEach(element => {
+                        element.classList.remove('selected');
+                    });
+                    
+                    document.getElementById('agreeTerms').checked = false;
+                    document.getElementById('marketingConsent').checked = false;
+                    
+                    // Reset data
+                    selectedSpecialties = [];
+                    selectedAvailability = [];
+                    favoriteCuisines = [];
+                    
+                    // Go back to step 1
+                    goToStep(1);
+                    
+                    // Reset user type to food lover
+                    userTypeFoodLover.click();
+                }, 3000);
+                
+            }, 2000);
+        });
+        
+        // Initialize form
+        updateFormTitles();
+    </script>
+</body>
+</html>
